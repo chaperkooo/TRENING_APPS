@@ -34,6 +34,9 @@ android {
     buildFeatures {
         compose = true
     }
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
     androidResources {
         // MP4 animations are already compressed; keep them uncompressed so they can be streamed from the APK.
         noCompress += "mp4"
@@ -57,4 +60,12 @@ dependencies {
     debugImplementation(libs.compose.ui.tooling)
 
     implementation(libs.media3.exoplayer)
+
+    // Smoke test: launches MainActivity under Robolectric and clicks through the whole app.
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.compose.ui.test.manifest)
 }

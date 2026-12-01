@@ -1,6 +1,8 @@
 package pl.szkic.trening.platform
 
 import android.content.ActivityNotFoundException
+import android.content.Context
+import android.net.Uri
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Paint
@@ -27,7 +29,7 @@ fun rememberPhotoCapture(onPhoto: (front: Boolean, Bitmap) -> Unit): (front: Boo
     val context = LocalContext.current
     val pending = remember { booleanArrayOf(true) }
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it) }?.let { onPhoto(pending[0], it) }
+        if (uri != null) runCatching { decodeScaled(context, uri) }.getOrNull()?.let { onPhoto(pending[0], it) }
     }
     val camera = rememberLauncherForActivityResult(ActivityResultContracts.TakePicturePreview()) { bmp -> if (bmp != null) onPhoto(pending[0], bmp) }
     return { front ->
@@ -38,6 +40,20 @@ fun rememberPhotoCapture(onPhoto: (front: Boolean, Bitmap) -> Unit): (front: Boo
             gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
     }
+}
+
+/**
+ * Decodes a gallery photo downsampled to at most ~[maxSide] px on the longer side.
+ * Full-resolution phone photos (50+ MP) would otherwise need hundreds of MB and crash with OOM.
+ */
+private fun decodeScaled(context: Context, uri: Uri, maxSide: Int = 1600): Bitmap? {
+    val resolver = context.contentResolver
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+    var sample = 1
+    while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= maxSide) sample *= 2
+    val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+    return resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, opts) }
 }
 
 /** Barlow 10-unit label paint for chart axes drawn inside a scaled view box. */
