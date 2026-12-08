@@ -36,6 +36,7 @@ jobs:
           cd "$project"
           # The generator picks Android 38, which exists only as a beta. Use the stable 36.
           sed -i -E 's/(compileSdk(Version)?[ =]+)[\x27"]?(android-)?38(\.0)?[\x27"]?/\136/' app/build.gradle
+          sed -i -E 's/(targetSdk(Version)?[ =]+)38/\136/' app/build.gradle
           grep -nE 'compileSdk|targetSdk|minSdk|buildToolsVersion' app/build.gradle
           if [ -f gradlew ]; then bash ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
       - name: Collect APK
