@@ -12,8 +12,10 @@ Filmy z ćwiczeniami, zdjęcia sylwetki, zapisywanie danych po zamknięciu aplik
 wykres wagi, wyzwanie 28 dni z blokadą tygodni, ocena trudności po treningu.
 
 ## Co sprawdzono
-Kod skompilowano z kodem źródłowym Codename One i przeklikano w teście bez ekranu.
-**Nie** zbudowano jeszcze przez Maven ani nie uruchomiono na telefonie; wyglądu nie oglądano.
+Kod przeklikano w teście bez ekranu. GitHub buduje plik APK na Androida
+(zakładka Actions, „Java app - Android APK”, plik `Szkic-android`).
+Aplikacji **nie** uruchomiono jeszcze na telefonie. Wersji na iPhone'a nie budowano.
 
 ## Uruchomienie na komputerze
 Potrzebna Java 17 i internet. W folderze `java-app`: `./run.sh` (Windows: `run.bat`).
+Tej drogi jeszcze nie sprawdzono.
