@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -47,3 +47,14 @@ jobs:
         with:
           name: Szkic-android
           path: out/Szkic.apk
+      - name: Publish a test release with a direct download link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=java-test
+          notes="Wersja testowa aplikacji Szkic w Javie (Android). Pobierz plik Szkic.apk."
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/Szkic.apk --clobber
+          else
+            gh release create "$tag" out/Szkic.apk --prerelease --target "$GITHUB_SHA" --title "Szkic Java - wersja testowa" --notes "$notes"
+          fi
