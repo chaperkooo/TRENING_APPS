@@ -1,0 +1,20 @@
+#Constants {
+    includeNativeBool: true;
+}
+
+SzkicForm { background-color: #FBF7F4; }
+Page { padding: 3mm; }
+Heading { font-family: "native:MainBold"; font-size: 6mm; color: #221C26; padding: 2mm 1mm; }
+Body { font-family: "native:MainRegular"; font-size: 3.2mm; color: #655D69; padding: 1mm; }
+BigNumber { font-family: "native:MainBold"; font-size: 7mm; color: #99301C; padding: 1mm; }
+Picture { text-align: center; padding: 1mm; }
+
+Primary { background-color: #BF3F26; color: #FFFFFF; font-family: "native:MainBold"; font-size: 4mm; text-align: center; padding: 3.5mm; margin: 2mm; border-radius: 5mm; }
+Primary.pressed { background-color: #99301C; }
+Secondary { background-color: #FFFFFF; color: #221C26; font-family: "native:MainBold"; font-size: 3.2mm; text-align: center; padding: 2.5mm; margin: 1mm 2mm; border-radius: 5mm; }
+
+Option { background-color: #FFFFFF; padding: 2mm; margin: 1mm; border-radius: 3mm; }
+OptionOn { background-color: #FDEBE5; padding: 2mm; margin: 1mm; border: 0.5mm solid #BF3F26; border-radius: 3mm; }
+
+Chip { background-color: #FFFFFF; color: #221C26; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
+ChipOn { background-color: #221C26; color: #FFFFFF; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
