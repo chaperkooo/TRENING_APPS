@@ -24,6 +24,10 @@ jobs:
         working-directory: java-app
         run: |
           export JAVA17_HOME="$JAVA_HOME"
+          meta=https://repo1.maven.org/maven2/com/codenameone/codenameone-maven-plugin/maven-metadata.xml
+          CN1=$(curl -fsSL "$meta" | sed -n 's:.*<release>\(.*\)</release>.*:\1:p')
+          echo "Codename One version: $CN1"
+          sed -i "s|<cn1.version>.*</cn1.version>|<cn1.version>$CN1</cn1.version>|; s|<cn1.plugin.version>.*</cn1.plugin.version>|<cn1.plugin.version>$CN1</cn1.plugin.version>|" pom.xml
           bash ./mvnw -B package -DskipTests -Dcodename1.platform=android -Dcodename1.buildTarget=android-source -U -e
       - name: Build APK
         working-directory: java-app
