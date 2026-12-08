@@ -20,11 +20,13 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+      - name: Virtual screen for the style compiler
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb
       - name: Generate Android project
         working-directory: java-app
         run: |
           export JAVA17_HOME="$JAVA_HOME"
-          bash ./mvnw -B package -DskipTests -Dcodename1.platform=android -Dcodename1.buildTarget=android-source -U -e
+          xvfb-run -a bash ./mvnw -B package -DskipTests -Dcodename1.platform=android -Dcodename1.buildTarget=android-source -U -e
       - name: Build APK
         working-directory: java-app
         run: |
