@@ -27,10 +27,6 @@ jobs:
         run: |
           export JAVA17_HOME="$JAVA_HOME"
           xvfb-run -a bash ./mvnw -B package -DskipTests -Dcodename1.platform=android -Dcodename1.buildTarget=android-source -U -e
-      - name: Add the Android platform the project asks for
-        run: |
-          sdk="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$sdk" "platforms;android-38.0" || { "$sdk" --list | grep "platforms;android-3"; exit 1; }
       - name: Build APK
         working-directory: java-app
         run: |
@@ -38,6 +34,9 @@ jobs:
           project=$(dirname "$(find android/target -name settings.gradle | head -1)")
           echo "Android project: $project"
           cd "$project"
+          # The generator picks Android 38, which exists only as a beta. Use the stable 36.
+          sed -i -E 's/(compileSdk(Version)?[ =]+)[\x27"]?(android-)?38(\.0)?[\x27"]?/\136/' app/build.gradle
+          grep -nE 'compileSdk|targetSdk|minSdk|buildToolsVersion' app/build.gradle
           if [ -f gradlew ]; then bash ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
       - name: Collect APK
         run: |
