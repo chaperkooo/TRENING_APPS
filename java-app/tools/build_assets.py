@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 
 import rig                                      # noqa: E402
 import scene3d                                  # noqa: E402
+import muscle_maps                              # noqa: E402
 from exercises import EX, MUSCLE_IDS            # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,7 +45,7 @@ def exercise_images(e):
     peak = frames[peak_index(e, frames)]
     thumb = scene3d.sequence([peak], active, size=(240, 180), ss=3, minimum=50.0, pad=1.06)[0]
     save(thumb, 't_%s.jpg' % e['id'])
-    save(scene3d.muscle_map(e['muscles']), 'm_%s.jpg' % e['id'])
+    save(muscle_maps.muscle_map(e['muscles']), 'm_%s.jpg' % e['id'])
 
 
 # ---------------------------------------------------------------- okladki

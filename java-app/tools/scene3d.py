@@ -536,32 +536,6 @@ def cover(pose, active, accent, size=(800, 400)):
     return img
 
 
-# ---------------------------------------------------------------- mapa miesni (przod i tyl)
-
-MAP_POSE = dict(view='front', hip=(80, flat.THIGH + flat.SHIN + 3.0), torso=0, aL=('fk', 247, 255),
-                aR=('fk', -67, -75), lL=('ik', 73, 3.5), lR=('ik', 87, 3.5), props=[])
-
-
-def muscle_map(muscles, size=(720, 700)):
-    sc = Scene()
-    build_body(sc, copy.deepcopy(MAP_POSE), dict(muscles), detail=True)
-    half = (size[0] // 2, size[1])
-    img = Image.new('RGB', size)
-    for k, yaw in enumerate((0.0, math.pi)):
-        pitch = math.radians(4)
-        target, height = framing([sc], yaw, pitch, half[0] / half[1], pad=1.07)
-        height *= 1.06
-        target = add(target, (0.0, -3.0, 0.0))
-        img.paste(draw(sc, target, height, yaw, pitch, half, ss=2), (k * half[0], 0))
-    d = ImageDraw.Draw(img)
-    font = ImageFont.truetype('DejaVuSans-Bold.ttf', 24)
-    for k, label in enumerate(('PRZÓD', 'TYŁ')):
-        d.text((half[0] * k + half[0] // 2, size[1] - 30), label, font=font, fill=(120, 230, 255), anchor='mm')
-    d.line([(half[0], 40), (half[0], size[1] - 40)], fill=(32, 92, 130), width=2)
-    hud(d, size)
-    return img
-
-
 def hud(d, size, color=(60, 190, 230), arm=34, inset=12):
     """Narozniki jak na wyswietlaczu przeziernym."""
     w, h = size
