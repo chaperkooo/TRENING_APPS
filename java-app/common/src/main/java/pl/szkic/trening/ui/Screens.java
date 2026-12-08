@@ -10,6 +10,7 @@ import com.codename1.ui.TextField;
 import com.codename1.ui.events.ActionEvent;
 import com.codename1.ui.events.ActionListener;
 import com.codename1.ui.layouts.BorderLayout;
+import com.codename1.ui.layouts.BoxLayout;
 import com.codename1.ui.layouts.GridLayout;
 import com.codename1.ui.util.UITimer;
 import java.util.ArrayList;
@@ -58,14 +59,18 @@ public class Screens {
                 break;
             case 1:
                 page.add(Ui.heading("Kim jesteś?"));
-                page.add(Ui.option("Kobieta", "", !profile.male, e -> {
-                    profile.male = false;
-                    step(index);
-                }));
-                page.add(Ui.option("Mężczyzna", "", profile.male, e -> {
-                    profile.male = true;
-                    step(index);
-                }));
+                Container people = new Container(new GridLayout(1, 2));
+                people.add(BoxLayout.encloseY(Ui.picture("model_female", 0.44f),
+                        Ui.button("Kobieta", profile.male ? "Chip" : "ChipOn", e -> {
+                            profile.male = false;
+                            step(index);
+                        })));
+                people.add(BoxLayout.encloseY(Ui.picture("model_male", 0.44f),
+                        Ui.button("Mężczyzna", profile.male ? "ChipOn" : "Chip", e -> {
+                            profile.male = true;
+                            step(index);
+                        })));
+                page.add(people);
                 break;
             case 2:
                 page.add(Ui.heading("Nad czym pracujemy?"));
@@ -235,9 +240,7 @@ public class Screens {
         Container page = Ui.column();
         final Planner.Day today = nextDay();
         page.add(Ui.heading("Dzisiaj"));
-        if (!today.items.isEmpty()) {
-            page.add(Ui.picture("ex_" + today.items.get(0).exercise.id, 0.9f));
-        }
+        page.add(Ui.picture(profile.male ? "model_male" : "model_female", 0.7f));
         page.add(Ui.button(today.focus + " · ok. " + profile.minutes + " min  ▶", "Primary", e -> day(today)));
         final Label cups = new Label(water + " z 8 szklanek wody", "Body");
         page.add(cups);
@@ -341,7 +344,7 @@ public class Screens {
             w.skipExercise();
             workout(w);
         });
-        f.add(BorderLayout.SOUTH, com.codename1.ui.layouts.BoxLayout.encloseY(done, skip));
+        f.add(BorderLayout.SOUTH, BoxLayout.encloseY(done, skip));
         f.getToolbar().setBackCommand("Koniec", e -> {
             timer[0].cancel();
             day(w.day);
