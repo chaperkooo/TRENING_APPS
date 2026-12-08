@@ -1,0 +1,43 @@
+name: Java app - Android APK
+
+on:
+  push:
+    branches: [claude/szkic-java-codename-one]
+    paths: ['java-app/**', '.github/workflows/java-android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Generate Android project
+        working-directory: java-app
+        run: |
+          export JAVA17_HOME="$JAVA_HOME"
+          bash ./mvnw -B package -DskipTests -Dcodename1.platform=android -Dcodename1.buildTarget=android-source -U -e
+      - name: Build APK
+        working-directory: java-app
+        run: |
+          export JAVA17_HOME="$JAVA_HOME"
+          project=$(dirname "$(find android/target -name settings.gradle | head -1)")
+          echo "Android project: $project"
+          cd "$project"
+          if [ -f gradlew ]; then bash ./gradlew assembleDebug --stacktrace; else gradle assembleDebug --stacktrace; fi
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          cp "$(find java-app/android/target -name '*debug*.apk' | head -1)" out/Szkic.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Szkic-android
+          path: out/Szkic.apk
