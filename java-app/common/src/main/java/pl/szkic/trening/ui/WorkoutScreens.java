@@ -1,0 +1,148 @@
+package pl.szkic.trening.ui;
+
+import com.codename1.ui.Button;
+import com.codename1.ui.Container;
+import com.codename1.ui.Display;
+import com.codename1.ui.Form;
+import com.codename1.ui.Label;
+import com.codename1.ui.layouts.BorderLayout;
+import com.codename1.ui.layouts.BoxLayout;
+import com.codename1.ui.util.UITimer;
+import pl.szkic.trening.core.Planner;
+import pl.szkic.trening.core.Programs;
+import pl.szkic.trening.core.Workout;
+
+/** Lista cwiczen treningu, trening na zywo i ekran koncowy. */
+class WorkoutScreens {
+    private final Screens app;
+    private final ExerciseScreens exercises;
+
+    WorkoutScreens(Screens app, ExerciseScreens exercises) {
+        this.app = app;
+        this.exercises = exercises;
+    }
+
+    void day(Planner.Day d, int tab, boolean fromPlan) {
+        show(d, d.name, "w_dumbbell", "", tab, fromPlan);
+    }
+
+    void program(Programs.Program p, int tab) {
+        String rounds = p.work > 0 ? "Rundy: " + p.rounds + " · praca " + p.work + " s, przerwa " + p.rest + " s"
+                : "Serie: " + p.rounds + " × " + p.reps + " · przerwa " + p.rest + " s";
+        show(p.toDay(), p.level + " · " + p.minutes() + " min", "w_" + p.id, p.about + " " + rounds, tab, false);
+    }
+
+    private void show(final Planner.Day d, final String title, final String cover, final String about,
+                      final int tab, final boolean fromPlan) {
+        Form f = Ui.form(title);
+        Container page = Ui.column();
+        if (!fromPlan) {
+            page.add(Ui.picture(cover, 0.94f));
+        }
+        page.add(Ui.title(d.focus));
+        if (about.length() > 0) {
+            page.add(Ui.text(about));
+        }
+        // W obwodach kazde cwiczenie pokazujemy raz.
+        java.util.List<String> listed = new java.util.ArrayList<String>();
+        for (final Planner.Item item : d.items) {
+            if (listed.contains(item.exercise.id)) {
+                continue;
+            }
+            listed.add(item.exercise.id);
+            String info = fromPlan ? item.prescription() : item.exercise.equipmentLabel;
+            page.add(Ui.row(item.exercise.id, item.exercise.name, info,
+                    e -> exercises.detail(item.exercise, back -> show(d, title, cover, about, tab, fromPlan))));
+        }
+        f.add(BorderLayout.CENTER, page);
+        f.add(BorderLayout.SOUTH, Ui.button("▶ Start treningu", "Primary", e -> {
+            Display.getInstance().setScreenSaverEnabled(false);
+            player(new Workout(d), tab, fromPlan);
+        }));
+        f.getToolbar().setBackCommand("Wstecz", e -> app.main(tab));
+        f.show();
+    }
+
+    private void player(final Workout w, final int tab, final boolean fromPlan) {
+        if (w.finished) {
+            done(w, fromPlan);
+            return;
+        }
+        final Form f = Ui.form("Ćwiczenie " + (w.exercise + 1) + " z " + w.day.items.size());
+        final Planner.Item item = w.current();
+        final boolean resting = w.resting();
+        Container page = Ui.column();
+        page.add(new ExerciseAnimation(item.exercise, 0.96f));
+        page.add(Ui.title((resting ? "Za chwilę: " : "") + item.exercise.name));
+        page.add(new Label((item.sets > 1 ? "Seria " + w.set + " / " + item.sets + " · " : "") + item.reps, "Body"));
+        final Label clock = new Label(clockText(w), "Timer");
+        page.add(clock);
+        page.add(Ui.text(item.exercise.cues[0]));
+        f.add(BorderLayout.CENTER, page);
+
+        final UITimer[] timer = new UITimer[1];
+        final int exercise = w.exercise, set = w.set;
+        String label = resting ? "Pomiń przerwę" : w.timed() ? (w.paused ? "▶ Wznów" : "❚❚ Pauza") : "✓ Seria zrobiona";
+        final Button main = new Button(label);
+        main.setUIID("Primary");
+        main.addActionListener(e -> {
+            if (w.resting()) {
+                w.skipRest();
+            } else if (w.timed()) {
+                w.paused = !w.paused;
+                main.setText(w.paused ? "▶ Wznów" : "❚❚ Pauza");
+                return;
+            } else {
+                w.completeSet();
+            }
+            timer[0].cancel();
+            player(w, tab, fromPlan);
+        });
+        Button skip = Ui.button("Pomiń ćwiczenie", "Secondary", e -> {
+            timer[0].cancel();
+            w.skipExercise();
+            player(w, tab, fromPlan);
+        });
+        f.add(BorderLayout.SOUTH, BoxLayout.encloseY(main, skip));
+        f.getToolbar().setBackCommand("Koniec", e -> {
+            timer[0].cancel();
+            Display.getInstance().setScreenSaverEnabled(true);
+            app.main(tab);
+        });
+        timer[0] = UITimer.timer(1000, true, f, () -> {
+            w.tick();
+            if (w.finished || w.exercise != exercise || w.set != set || w.resting() != resting) {
+                timer[0].cancel();
+                player(w, tab, fromPlan);
+                return;
+            }
+            clock.setText(clockText(w));
+            clock.getParent().revalidate();
+        });
+        f.show();
+    }
+
+    private static String clockText(Workout w) {
+        if (w.resting()) {
+            return "Przerwa " + w.restLeft + " s";
+        }
+        return w.timed() ? w.workLeft + " s" : "Twoje tempo";
+    }
+
+    private void done(Workout w, boolean fromPlan) {
+        Display.getInstance().setScreenSaverEnabled(true);
+        int min = Math.max(1, Math.round(w.elapsed / 60f));
+        app.history.add(w.day.name + " · " + min + " min · " + w.setsDone + " serii");
+        if (fromPlan) {
+            app.planDone++;
+        }
+        Form f = Ui.form("Brawo!");
+        Container page = Ui.column();
+        page.add(Ui.picture("w_seven", 0.94f));
+        page.add(Ui.title("Trening zaliczony"));
+        page.add(new Label(min + " min · " + w.setsDone + " serii", "BigNumber"));
+        f.add(BorderLayout.CENTER, page);
+        f.add(BorderLayout.SOUTH, Ui.button("Gotowe", "Primary", e -> app.main(Screens.TODAY)));
+        f.show();
+    }
+}

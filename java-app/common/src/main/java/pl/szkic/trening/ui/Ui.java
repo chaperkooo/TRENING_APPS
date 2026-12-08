@@ -15,9 +15,12 @@ import com.codename1.ui.events.ActionListener;
 import com.codename1.ui.layouts.BorderLayout;
 import com.codename1.ui.layouts.BoxLayout;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 /** Male klocki interfejsu. Wyglad kazdego UIID jest w theme.css. */
 final class Ui {
+    private static final Map<String, Image> SCALED = new HashMap<String, Image>();
 
     static Form form(String title) {
         Toolbar.setGlobalToolbar(true);
@@ -36,6 +39,12 @@ final class Ui {
     static Label heading(String text) {
         Label l = new Label(text);
         l.setUIID("Heading");
+        return l;
+    }
+
+    static SpanLabel title(String text) {
+        SpanLabel l = new SpanLabel(text);
+        l.setTextUIID("Heading");
         return l;
     }
 
@@ -60,16 +69,39 @@ final class Ui {
         return b;
     }
 
-    /** Obraz przeskalowany do czesci szerokosci ekranu; pusta etykieta, gdy brak pliku. */
+    /** Wiersz listy z miniatura cwiczenia. */
+    static MultiButton row(String exerciseId, String title, String subtitle, ActionListener action) {
+        MultiButton b = option(title, subtitle, false, action);
+        b.setIcon(image("t_" + exerciseId, 0.24f));
+        return b;
+    }
+
+    /** Obraz przeskalowany do czesci szerokosci ekranu (z pamiecia podreczna); null, gdy brak pliku. */
+    static Image image(String name, float widthFraction) {
+        int width = Math.max(1, (int) (Display.getInstance().getDisplayWidth() * widthFraction));
+        String key = name + "@" + width;
+        Image cached = SCALED.get(key);
+        if (cached == null) {
+            try {
+                String type = name.startsWith("model_") ? ".png" : ".jpg";
+                cached = Image.createImage("/" + name + type).scaledWidth(width);
+                // Mapy miesni sa duze, wiec nie trzymamy ich w pamieci.
+                if (!name.startsWith("m_")) {
+                    SCALED.put(key, cached);
+                }
+            } catch (IOException e) {
+                Log.e(e);
+            }
+        }
+        return cached;
+    }
+
     static Component picture(String name, float widthFraction) {
         Label l = new Label();
         l.setUIID("Picture");
-        try {
-            Image img = Image.createImage("/" + name + ".png");
-            int width = (int) (Display.getInstance().getDisplayWidth() * widthFraction);
-            l.setIcon(img.scaledWidth(Math.max(1, width)));
-        } catch (IOException e) {
-            Log.e(e);
+        Image img = image(name, widthFraction);
+        if (img != null) {
+            l.setIcon(img);
         }
         return l;
     }

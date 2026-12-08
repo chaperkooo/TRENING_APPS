@@ -18,3 +18,11 @@ OptionOn { background-color: #FDEBE5; padding: 2mm; margin: 1mm; border: 0.5mm s
 
 Chip { background-color: #FFFFFF; color: #221C26; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
 ChipOn { background-color: #221C26; color: #FFFFFF; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
+
+Timer { font-family: "native:MainBold"; font-size: 10mm; color: #BF3F26; text-align: center; padding: 2mm; }
+Mistake { font-family: "native:MainBold"; font-size: 3.4mm; color: #99301C; padding: 3mm 1mm 0 1mm; }
+Card { background-color: #FFFFFF; color: #221C26; font-family: "native:MainBold"; font-size: 4.2mm; text-align: left; padding: 1.5mm; margin: 2mm 1mm 0 1mm; border-radius: 4mm; }
+CardInfo { font-family: "native:MainRegular"; font-size: 3mm; color: #655D69; padding: 0.5mm 2mm 2mm 2mm; }
+MuscleMain { font-family: "native:MainBold"; font-size: 3.2mm; color: #C22E12; padding: 0.8mm 1mm; margin: 0; }
+MuscleHelp { font-family: "native:MainBold"; font-size: 3.2mm; color: #A85500; padding: 0.8mm 1mm; margin: 0; }
+MuscleLight { font-family: "native:MainBold"; font-size: 3.2mm; color: #806000; padding: 0.8mm 1mm; margin: 0; }

@@ -1,20 +1,36 @@
 # Szkic — wersja Java (Codename One)
 
-Jeden kod w Javie na Androida i iPhone'a. To pierwsza wersja.
+Jeden kod w Javie na Androida i iPhone'a.
 Aplikacja w Kotlinie w tym repozytorium została bez zmian.
 
 ## Co działa
-Powitanie, ankieta, podsumowanie z prognozą, zakładki Dzisiaj / Plan / Ćwiczenia / Postępy,
-opis ćwiczenia, trening z licznikiem przerw, ekran końcowy.
+- Powitanie, ankieta, podsumowanie z prognozą.
+- Zakładki: Dzisiaj, Plan, Treningi, Ćwiczenia, Postępy.
+- 57 ćwiczeń z animacjami 3D, opisem techniki i częstym błędem.
+- Mapy mięśni 3D (przód i tył): czerwony to mięśnie główne, pomarańczowy pomocnicze, żółty w mniejszym stopniu.
+- 8 gotowych treningów z okładkami.
+- Trening z przerwami, odliczaniem czasu i pauzą.
+
+## Skąd są obrazki
+Rysuje je własny program z folderu `tools` (prosta postać 3D, to nie są zdjęcia ani filmy z człowiekiem).
+Układ ćwiczeń nie był sprawdzany przez trenera.
+
+- `exercises.py` — opisy ćwiczeń i pozycje postaci (tu się je zmienia),
+- `rig.py` — szkielet i klatki pośrednie, `scene3d.py` — ciało, sprzęt i kamera, `r3d.c` — renderowanie,
+- `build_assets.py` — tworzy wszystkie obrazki i plik `Catalog.java`,
+- `sheet.py` — arkusz do szybkiego obejrzenia ćwiczeń.
+
+Odtworzenie obrazków (Python 3, Pillow, gcc, czcionka DejaVu; kilka minut): w folderze `tools`
+`python3 build_assets.py`.
 
 ## Czego jeszcze nie ma
-Filmy z ćwiczeniami, zdjęcia sylwetki, zapisywanie danych po zamknięciu aplikacji,
-wykres wagi, wyzwanie 28 dni z blokadą tygodni, ocena trudności po treningu.
+Zapisywanie danych po zamknięciu aplikacji, zdjęcia sylwetki, wykres wagi,
+wyzwanie 28 dni z blokadą tygodni, ocena trudności po treningu.
 
 ## Co sprawdzono
 Kod przeklikano w teście bez ekranu. GitHub buduje plik APK na Androida
 (zakładka Actions, „Java app - Android APK”, plik `Szkic-android`).
-Aplikacji **nie** uruchomiono jeszcze na telefonie. Wersji na iPhone'a nie budowano.
+Wyglądu ekranów **nie** sprawdzono na telefonie. Wersji na iPhone'a nie budowano.
 
 ## Uruchomienie na komputerze
 Potrzebna Java 17 i internet. W folderze `java-app`: `./run.sh` (Windows: `run.bat`).

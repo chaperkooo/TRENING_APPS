@@ -1,41 +1,42 @@
 package pl.szkic.trening.ui;
 
-import com.codename1.components.MultiButton;
-import com.codename1.ui.Button;
+import com.codename1.ui.Component;
 import com.codename1.ui.Container;
+import com.codename1.ui.Dialog;
 import com.codename1.ui.Form;
 import com.codename1.ui.Label;
 import com.codename1.ui.Tabs;
 import com.codename1.ui.TextField;
-import com.codename1.ui.events.ActionEvent;
-import com.codename1.ui.events.ActionListener;
 import com.codename1.ui.layouts.BorderLayout;
 import com.codename1.ui.layouts.BoxLayout;
 import com.codename1.ui.layouts.GridLayout;
-import com.codename1.ui.util.UITimer;
 import java.util.ArrayList;
 import java.util.List;
-import pl.szkic.trening.core.Catalog;
-import pl.szkic.trening.core.Exercise;
 import pl.szkic.trening.core.Forecast;
 import pl.szkic.trening.core.Planner;
 import pl.szkic.trening.core.Profile;
-import pl.szkic.trening.core.Workout;
+import pl.szkic.trening.core.Programs;
 
-/** Wszystkie ekrany pierwszej wersji i przejscia miedzy nimi. */
+/** Powitanie, ankieta, podsumowanie i glowne zakladki. */
 public class Screens {
     private static final int STEPS = 9;
+    static final int TODAY = 0, PLAN = 1, PROGRAMS = 2, LIBRARY = 3, PROGRESS = 4;
 
     final Profile profile = new Profile();
-    private final List<String> history = new ArrayList<String>();
+    final List<String> history = new ArrayList<String>();
+    int planDone = 0;
     private int water = 0;
+
+    private final ExerciseScreens exercises = new ExerciseScreens(this);
+    private final WorkoutScreens workouts = new WorkoutScreens(this, exercises);
 
     public void welcome() {
         Form f = Ui.form("SZKIC");
         Container page = Ui.column();
-        page.add(Ui.picture("ex_squat_goblet", 0.9f));
-        page.add(Ui.heading("Twoje ciało, Twój plan"));
+        page.add(Ui.picture("w_seven", 0.94f));
+        page.add(Ui.title("Twoje ciało, Twój plan"));
         page.add(Ui.text("Odpowiedz na kilka pytań. Ułożymy treningi pod Twój cel, czas i sprzęt."));
+        page.add(Ui.text("57 ćwiczeń z animacjami 3D · 8 gotowych treningów"));
         f.add(BorderLayout.CENTER, page);
         f.add(BorderLayout.SOUTH, Ui.button("Zaczynamy", "Primary", e -> step(0)));
         f.show();
@@ -48,7 +49,7 @@ public class Screens {
         final TextField[] body = new TextField[3];
         switch (index) {
             case 0:
-                page.add(Ui.heading("Jaki jest Twój cel?"));
+                page.add(Ui.title("Jaki jest Twój cel?"));
                 for (int i = 0; i < Profile.GOALS.length; i++) {
                     final int v = i;
                     page.add(Ui.option(Profile.GOALS[i], "", profile.goal == i, e -> {
@@ -58,7 +59,7 @@ public class Screens {
                 }
                 break;
             case 1:
-                page.add(Ui.heading("Kim jesteś?"));
+                page.add(Ui.title("Kim jesteś?"));
                 Container people = new Container(new GridLayout(1, 2));
                 people.add(BoxLayout.encloseY(Ui.picture("model_female", 0.44f),
                         Ui.button("Kobieta", profile.male ? "Chip" : "ChipOn", e -> {
@@ -73,7 +74,7 @@ public class Screens {
                 page.add(people);
                 break;
             case 2:
-                page.add(Ui.heading("Nad czym pracujemy?"));
+                page.add(Ui.title("Nad czym pracujemy?"));
                 page.add(Ui.text("Wybrane partie dostaną jedną serię więcej."));
                 for (int i = 0; i < Profile.AREAS.length; i++) {
                     final Integer v = i;
@@ -86,7 +87,7 @@ public class Screens {
                 }
                 break;
             case 3:
-                page.add(Ui.heading("Twoje wymiary"));
+                page.add(Ui.title("Twoje wymiary"));
                 String[] labels = {"Wiek (lata)", "Wzrost (cm)", "Waga (kg)"};
                 String[] values = {"" + profile.age, "" + profile.heightCm, Forecast.one(profile.weightKg)};
                 for (int i = 0; i < 3; i++) {
@@ -95,7 +96,7 @@ public class Screens {
                 }
                 break;
             case 4:
-                page.add(Ui.heading("Twój zwykły dzień"));
+                page.add(Ui.title("Twój zwykły dzień"));
                 for (int i = 0; i < Profile.ACTIVITY.length; i++) {
                     final int v = i;
                     page.add(Ui.option(Profile.ACTIVITY[i], "", profile.activity == i, e -> {
@@ -105,7 +106,7 @@ public class Screens {
                 }
                 break;
             case 5:
-                page.add(Ui.heading("Doświadczenie"));
+                page.add(Ui.title("Doświadczenie"));
                 for (int i = 0; i < Profile.EXPERIENCE.length; i++) {
                     final int v = i;
                     page.add(Ui.option(Profile.EXPERIENCE[i], "", profile.experience == i, e -> {
@@ -115,7 +116,7 @@ public class Screens {
                 }
                 break;
             case 6:
-                page.add(Ui.heading("Ile masz czasu?"));
+                page.add(Ui.title("Ile masz czasu?"));
                 page.add(new Label("Treningi w tygodniu", "Body"));
                 Container days = new Container(new GridLayout(1, 4));
                 for (int d = 2; d <= 5; d++) {
@@ -138,7 +139,7 @@ public class Screens {
                 page.add(minutes);
                 break;
             case 7:
-                page.add(Ui.heading("Gdzie ćwiczysz?"));
+                page.add(Ui.title("Gdzie ćwiczysz?"));
                 for (int i = 0; i < Profile.PLACES.length; i++) {
                     final int v = i;
                     page.add(Ui.option(Profile.PLACES[i], "", profile.place == i, e -> {
@@ -148,7 +149,7 @@ public class Screens {
                 }
                 break;
             default:
-                page.add(Ui.heading("Jaki masz sprzęt?"));
+                page.add(Ui.title("Jaki masz sprzęt?"));
                 String[] list = profile.place == Profile.OUTDOOR ? Profile.EQUIPMENT_OUTDOOR : Profile.EQUIPMENT_HOME;
                 for (final String item : list) {
                     page.add(Ui.option(item, "", profile.equipment.contains(item), e -> {
@@ -164,7 +165,7 @@ public class Screens {
         final boolean last = index == STEPS - 1 || (index == 7 && profile.place == Profile.GYM);
         f.add(BorderLayout.SOUTH, Ui.button(last ? "Ułóż mój plan" : "Dalej", "Primary", e -> {
             if (index == 3 && !readBody(body)) {
-                com.codename1.ui.Dialog.show("Sprawdź dane", "Wiek 14–90, wzrost 120–230 cm, waga 35–250 kg.", "OK", null);
+                Dialog.show("Sprawdź dane", "Wiek 14–90, wzrost 120–230 cm, waga 35–250 kg.", "OK", null);
                 return;
             }
             if (last) {
@@ -207,24 +208,25 @@ public class Screens {
         Form f = Ui.form("Plan gotowy");
         Container page = Ui.column();
         Forecast fc = Forecast.twelveWeeks(profile);
-        page.add(Ui.heading(Profile.GOALS[profile.goal]));
+        page.add(Ui.title(Profile.GOALS[profile.goal]));
         page.add(Ui.text("Prognoza na 12 tygodni — " + fc.metric));
         page.add(new Label(fc.range, "BigNumber"));
         page.add(Ui.text(profile.daysPerWeek + " treningi × " + profile.minutes + " min · " + Profile.PLACES[profile.place]));
         page.add(Ui.text("Kalorie: " + profile.targetKcal() + " dziennie · białko: " + profile.proteinGrams() + " g"));
         page.add(Ui.text("To zakres orientacyjny, nie obietnica. Przy problemach zdrowotnych skonsultuj plan z lekarzem."));
         f.add(BorderLayout.CENTER, page);
-        f.add(BorderLayout.SOUTH, Ui.button("Przejdź do planu", "Primary", e -> main(0)));
+        f.add(BorderLayout.SOUTH, Ui.button("Przejdź do planu", "Primary", e -> main(TODAY)));
         f.show();
     }
 
-    /** Cztery zakladki: Dzisiaj, Plan, Cwiczenia, Postepy. */
+    /** Glowny ekran z zakladkami. */
     void main(int selected) {
         Form f = Ui.form("Szkic");
-        Tabs tabs = new Tabs(com.codename1.ui.Component.BOTTOM);
+        Tabs tabs = new Tabs(Component.BOTTOM);
         tabs.addTab("Dzisiaj", todayTab());
         tabs.addTab("Plan", planTab());
-        tabs.addTab("Ćwiczenia", exercisesTab());
+        tabs.addTab("Treningi", programsTab());
+        tabs.addTab("Ćwiczenia", exercises.libraryTab());
         tabs.addTab("Postępy", progressTab());
         tabs.setSelectedIndex(selected);
         f.add(BorderLayout.CENTER, tabs);
@@ -233,15 +235,18 @@ public class Screens {
 
     private Planner.Day nextDay() {
         List<Planner.Day> plan = Planner.build(profile);
-        return plan.get(history.size() % plan.size());
+        return plan.get(planDone % plan.size());
     }
 
     private Container todayTab() {
         Container page = Ui.column();
         final Planner.Day today = nextDay();
         page.add(Ui.heading("Dzisiaj"));
-        page.add(Ui.picture(profile.male ? "model_male" : "model_female", 0.7f));
-        page.add(Ui.button(today.focus + " · ok. " + profile.minutes + " min  ▶", "Primary", e -> day(today)));
+        page.add(Ui.picture(profile.male ? "model_male" : "model_female", 0.6f));
+        page.add(Ui.button(today.focus + " · ok. " + profile.minutes + " min  ▶", "Primary",
+                e -> workouts.day(today, TODAY, true)));
+        page.add(Ui.heading("Szybki trening"));
+        page.add(programCard(Programs.ALL[0], TODAY));
         final Label cups = new Label(water + " z 8 szklanek wody", "Body");
         page.add(cups);
         page.add(Ui.button("+ Szklanka", "Secondary", e -> {
@@ -249,7 +254,7 @@ public class Screens {
             cups.setText(water + " z 8 szklanek wody");
             cups.getParent().revalidate();
         }));
-        page.add(Ui.text("Wyzwanie 28 dni: " + history.size() + " z " + Planner.build(profile).size() * 4 + " treningów"));
+        page.add(Ui.text("Wyzwanie 28 dni: " + planDone + " z " + Planner.build(profile).size() * 4 + " treningów"));
         return page;
     }
 
@@ -257,20 +262,28 @@ public class Screens {
         Container page = Ui.column();
         page.add(Ui.heading("Twój tydzień"));
         for (final Planner.Day d : Planner.build(profile)) {
-            page.add(Ui.option(d.dayOfWeek + " · " + d.focus, d.items.size() + " ćwiczeń", false, e -> day(d)));
+            String first = d.items.isEmpty() ? "plank" : d.items.get(0).exercise.id;
+            page.add(Ui.row(first, d.dayOfWeek + " · " + d.focus, d.items.size() + " ćwiczeń",
+                    e -> workouts.day(d, PLAN, true)));
         }
         return page;
     }
 
-    private Container exercisesTab() {
+    private Container programsTab() {
         Container page = Ui.column();
-        page.add(Ui.heading("Ćwiczenia"));
-        for (final Exercise ex : Catalog.EXERCISES.values()) {
-            boolean ok = ex.availableWith(profile.effectiveEquipment());
-            page.add(Ui.option(ex.name, ok ? "Dostępne dla Ciebie" : "Wymaga: " + ex.equipmentLabel, false,
-                    e -> exercise(ex, back -> main(2))));
+        page.add(Ui.heading("Gotowe treningi"));
+        for (Programs.Program p : Programs.ALL) {
+            page.add(programCard(p, PROGRAMS));
         }
         return page;
+    }
+
+    private Component programCard(final Programs.Program p, final int tab) {
+        com.codename1.ui.Button cover = Ui.button(p.title, "Card", e -> workouts.program(p, tab));
+        cover.setIcon(Ui.image("w_" + p.id, 0.9f));
+        cover.setTextPosition(Component.BOTTOM);
+        String need = p.availableWith(profile.effectiveEquipment()) ? "" : " · potrzebne hantle";
+        return BoxLayout.encloseY(cover, new Label(p.minutes() + " min · " + p.level + need, "CardInfo"));
     }
 
     private Container progressTab() {
@@ -283,93 +296,5 @@ public class Screens {
             page.add(Ui.text(entry));
         }
         return page;
-    }
-
-    void day(final Planner.Day d) {
-        Form f = Ui.form(d.name);
-        Container page = Ui.column();
-        page.add(Ui.heading(d.focus));
-        for (final Planner.Item item : d.items) {
-            MultiButton row = Ui.option(item.exercise.name, item.prescription(), false,
-                    e -> exercise(item.exercise, back -> day(d)));
-            page.add(row);
-        }
-        f.add(BorderLayout.CENTER, page);
-        f.add(BorderLayout.SOUTH, Ui.button("▶ Start treningu", "Primary", e -> workout(new Workout(d))));
-        f.getToolbar().setBackCommand("Wstecz", e -> main(0));
-        f.show();
-    }
-
-    void exercise(Exercise ex, ActionListener<ActionEvent> back) {
-        Form f = Ui.form("Technika");
-        Container page = Ui.column();
-        page.add(Ui.picture("ex_" + ex.id, 0.9f));
-        page.add(Ui.heading(ex.name));
-        page.add(Ui.text("Tempo: " + ex.tempo));
-        for (int i = 0; i < ex.cues.length; i++) {
-            page.add(Ui.text((i + 1) + ". " + ex.cues[i]));
-        }
-        page.add(Ui.heading("Mięśnie"));
-        page.add(Ui.picture("xray_" + ex.id, 0.9f));
-        for (int i = 0; i < ex.muscles.length; i++) {
-            page.add(Ui.text(Catalog.MUSCLES.get(ex.muscles[i])[1] + " — " + ex.percent[i] + "%"));
-        }
-        f.add(BorderLayout.CENTER, page);
-        f.getToolbar().setBackCommand("Wstecz", back);
-        f.show();
-    }
-
-    void workout(final Workout w) {
-        if (w.finished) {
-            done(w);
-            return;
-        }
-        final Form f = Ui.form("Trening");
-        final Planner.Item item = w.current();
-        Container page = Ui.column();
-        page.add(Ui.picture("ex_" + item.exercise.id, 0.85f));
-        page.add(Ui.heading(item.exercise.name));
-        page.add(new Label("Seria " + w.set + " / " + item.sets + " · " + item.reps, "BigNumber"));
-        final Label rest = new Label(restText(w), "Body");
-        page.add(rest);
-        f.add(BorderLayout.CENTER, page);
-        final UITimer[] timer = new UITimer[1];
-        Button done = Ui.button("✓ Seria zrobiona", "Primary", e -> {
-            timer[0].cancel();
-            w.completeSet();
-            workout(w);
-        });
-        Button skip = Ui.button("Pomiń ćwiczenie", "Secondary", e -> {
-            timer[0].cancel();
-            w.skipExercise();
-            workout(w);
-        });
-        f.add(BorderLayout.SOUTH, BoxLayout.encloseY(done, skip));
-        f.getToolbar().setBackCommand("Koniec", e -> {
-            timer[0].cancel();
-            day(w.day);
-        });
-        timer[0] = UITimer.timer(1000, true, f, () -> {
-            w.tick();
-            rest.setText(restText(w));
-            f.revalidate();
-        });
-        f.show();
-    }
-
-    private static String restText(Workout w) {
-        return w.resting() ? "Przerwa: " + w.restLeft + " s — oddychaj" : "Ćwicz spokojnie i dokładnie";
-    }
-
-    private void done(Workout w) {
-        int min = Math.max(1, Math.round(w.elapsed / 60f));
-        history.add(w.day.name + " · " + min + " min · " + w.setsDone + " serii");
-        Form f = Ui.form("Brawo!");
-        Container page = Ui.column();
-        page.add(Ui.heading("Trening zaliczony"));
-        page.add(Ui.text(min + " min · " + w.setsDone + " serii"));
-        f.add(BorderLayout.CENTER, page);
-        f.add(BorderLayout.SOUTH, Ui.button("Gotowe", "Primary", e -> main(0)));
-        f.show();
     }
 }
