@@ -239,7 +239,8 @@ public class Screens {
     void main(int selected) {
         Form f = Ui.form("Szkic");
         Tabs tabs = new Tabs(Component.BOTTOM);
-        tabs.addTab("Dzisiaj", todayTab());
+        tabs.setTabUIID("SzkicTab");
+        tabs.addTab("Dziś", todayTab());
         tabs.addTab("Plan", planTab());
         tabs.addTab("Treningi", programsTab());
         tabs.addTab("Ćwiczenia", exercises.libraryTab());
@@ -268,7 +269,7 @@ public class Screens {
         card.setTextPosition(Component.BOTTOM);
         page.add(card);
         page.add(new Label(today.items.size() + " ćwiczeń · " + Profile.PLACES[profile.place], "CardInfo"));
-        page.add(Ui.button(today.focus + " · ok. " + profile.minutes + " min  ▶", "Primary",
+        page.add(Ui.button("▶ Start · ok. " + profile.minutes + " min", "Primary",
                 e -> workouts.day(today, TODAY, true)));
         page.add(Ui.heading("Szybki trening"));
         page.add(programCard(Programs.ALL[0], TODAY));

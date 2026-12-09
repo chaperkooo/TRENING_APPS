@@ -6,12 +6,17 @@
 
 SzkicForm { background-color: #0A0F2E; }
 Toolbar { background-color: #0A0F2E; padding: 1mm; }
+TitleArea { background-color: #0A0F2E; }
+StatusBar { background-color: #0A0F2E; }
+Container { background-color: transparent; }
+SpanLabel { background-color: transparent; }
+TextArea { background-color: transparent; color: #FFFFFF; }
 Title { color: #FFFFFF; font-family: "native:MainBold"; font-size: 4.2mm; background-color: #0A0F2E; }
 TitleCommand { color: #8FA6FF; background-color: #0A0F2E; }
 BackCommand { color: #8FA6FF; background-color: #0A0F2E; }
-Label { color: #FFFFFF; }
+Label { background-color: transparent; color: #FFFFFF; }
 TextField { background-color: #161D4F; color: #FFFFFF; font-size: 4mm; padding: 2.5mm; margin: 1mm; border-radius: 3mm; }
-TextHint { color: #6F78B0; }
+TextHint { background-color: transparent; color: #6F78B0; }
 
 Tabs { background-color: #0A0F2E; }
 TabsContainer { background-color: #0E1440; padding: 1mm 0; }
@@ -20,10 +25,10 @@ Tab.selected { color: #FFFFFF; background-color: #0E1440; font-family: "native:M
 SelectedTab { color: #FFFFFF; background-color: #0E1440; font-family: "native:MainBold"; font-size: 2.8mm; padding: 2mm 0.5mm; }
 
 Page { padding: 3mm; background-color: #0A0F2E; }
-Heading { font-family: "native:MainBold"; font-size: 6mm; color: #FFFFFF; padding: 2mm 1mm; }
-Body { font-family: "native:MainRegular"; font-size: 3.3mm; color: #A9B1E0; padding: 1mm; }
-BigNumber { font-family: "native:MainBold"; font-size: 8mm; color: #FFFFFF; padding: 1mm; }
-Picture { text-align: center; padding: 1mm; }
+Heading { background-color: transparent; font-family: "native:MainBold"; font-size: 6mm; color: #FFFFFF; padding: 2mm 1mm; }
+Body { background-color: transparent; font-family: "native:MainRegular"; font-size: 3.3mm; color: #A9B1E0; padding: 1mm; }
+BigNumber { background-color: transparent; font-family: "native:MainBold"; font-size: 8mm; color: #FFFFFF; padding: 1mm; }
+Picture { background-color: transparent; text-align: center; padding: 1mm; }
 
 Primary { background-color: #2D5BFF; color: #FFFFFF; font-family: "native:MainBold"; font-size: 4mm; text-align: center; padding: 3.5mm; margin: 2mm; border-radius: 4mm; }
 Primary.pressed { background-color: #2046CC; }
@@ -41,24 +46,28 @@ ChipOn { background-color: #2D5BFF; color: #FFFFFF; text-align: center; padding:
 
 /* Karty z liczbami na ekranie glownym. */
 StatCard { background-color: #161D4F; padding: 2.5mm; margin: 1mm; border-radius: 4mm; }
-StatLabel { font-family: "native:MainBold"; font-size: 2.8mm; color: #8FA6FF; padding: 0.5mm; }
-StatValue { font-family: "native:MainBold"; font-size: 9mm; color: #FFFFFF; padding: 0.5mm; }
-StatValueBlue { font-family: "native:MainBold"; font-size: 9mm; color: #5C82FF; padding: 0.5mm; }
-StatNote { font-family: "native:MainRegular"; font-size: 2.6mm; color: #7F88C0; padding: 0.5mm; }
+StatLabel { background-color: transparent; font-family: "native:MainBold"; font-size: 2.8mm; color: #8FA6FF; padding: 0.5mm; }
+StatValue { background-color: transparent; font-family: "native:MainBold"; font-size: 9mm; color: #FFFFFF; padding: 0.5mm; }
+StatValueBlue { background-color: transparent; font-family: "native:MainBold"; font-size: 9mm; color: #5C82FF; padding: 0.5mm; }
+StatNote { background-color: transparent; font-family: "native:MainRegular"; font-size: 2.6mm; color: #7F88C0; padding: 0.5mm; }
 LevelOn { background-color: #2D5BFF; padding: 0.6mm; margin: 0.4mm; border-radius: 1mm; }
 LevelOff { background-color: #2A3270; padding: 0.6mm; margin: 0.4mm; border-radius: 1mm; }
 
 /* Ekran cwiczenia. */
-ExerciseTitle { font-family: "native:MainBold"; font-size: 6mm; color: #FFFFFF; padding: 1mm; }
-Timer { font-family: "native:MainBold"; font-size: 7mm; color: #FFFFFF; text-align: right; padding: 1mm; }
+ExerciseTitle { background-color: transparent; font-family: "native:MainBold"; font-size: 6mm; color: #FFFFFF; padding: 1mm; }
+Timer { background-color: transparent; font-family: "native:MainBold"; font-size: 7mm; color: #FFFFFF; text-align: right; padding: 1mm; }
 RepCard { background-color: #161D4F; padding: 2mm; margin: 1mm; border-radius: 3mm; }
-RepLabel { font-family: "native:MainBold"; font-size: 2.8mm; color: #8FA6FF; padding: 0.5mm; }
-RepValue { font-family: "native:MainBold"; font-size: 7mm; color: #FFFFFF; padding: 0.5mm; }
+RepLabel { background-color: transparent; font-family: "native:MainBold"; font-size: 2.8mm; color: #8FA6FF; padding: 0.5mm; }
+RepValue { background-color: transparent; font-family: "native:MainBold"; font-size: 7mm; color: #FFFFFF; padding: 0.5mm; }
 
-Mistake { font-family: "native:MainBold"; font-size: 3.4mm; color: #FF8A6B; padding: 3mm 1mm 0 1mm; }
+Mistake { background-color: transparent; font-family: "native:MainBold"; font-size: 3.4mm; color: #FF8A6B; padding: 3mm 1mm 0 1mm; }
 Card { background-color: #161D4F; color: #FFFFFF; font-family: "native:MainBold"; font-size: 4.2mm; text-align: left; padding: 1.5mm; margin: 2mm 1mm 0 1mm; border-radius: 4mm; }
 Card.pressed { background-color: #232C6E; }
-CardInfo { font-family: "native:MainRegular"; font-size: 3mm; color: #A9B1E0; padding: 0.5mm 2mm 2mm 2mm; }
-MuscleMain { font-family: "native:MainBold"; font-size: 3.2mm; color: #FF5A3C; padding: 0.8mm 1mm; margin: 0; }
-MuscleHelp { font-family: "native:MainBold"; font-size: 3.2mm; color: #FF9A2E; padding: 0.8mm 1mm; margin: 0; }
-MuscleLight { font-family: "native:MainBold"; font-size: 3.2mm; color: #F5CF4A; padding: 0.8mm 1mm; margin: 0; }
+CardInfo { background-color: transparent; font-family: "native:MainRegular"; font-size: 3mm; color: #A9B1E0; padding: 0.5mm 2mm 2mm 2mm; }
+MuscleMain { background-color: transparent; font-family: "native:MainBold"; font-size: 3.2mm; color: #FF5A3C; padding: 0.8mm 1mm; margin: 0; }
+MuscleHelp { background-color: transparent; font-family: "native:MainBold"; font-size: 3.2mm; color: #FF9A2E; padding: 0.8mm 1mm; margin: 0; }
+MuscleLight { background-color: transparent; font-family: "native:MainBold"; font-size: 3.2mm; color: #F5CF4A; padding: 0.8mm 1mm; margin: 0; }
+
+SzkicTab { background-color: #0E1440; color: #7F88C0; font-family: "native:MainRegular"; font-size: 2.6mm; text-align: center; padding: 2.5mm 0.3mm; margin: 0; }
+SzkicTab.selected { background-color: #0E1440; color: #FFFFFF; font-family: "native:MainBold"; font-size: 2.6mm; text-align: center; padding: 2.5mm 0.3mm; margin: 0; border-bottom: 0.6mm solid #2D5BFF; }
+SzkicTab.pressed { background-color: #161D4F; color: #FFFFFF; font-size: 2.6mm; text-align: center; padding: 2.5mm 0.3mm; margin: 0; }
