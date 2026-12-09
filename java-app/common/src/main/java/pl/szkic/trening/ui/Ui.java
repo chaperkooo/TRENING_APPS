@@ -87,7 +87,7 @@ final class Ui {
         Image cached = SCALED.get(key);
         if (cached == null) {
             try {
-                String type = name.startsWith("model_") ? ".png" : ".jpg";
+                String type = ".jpg";
                 cached = Image.createImage("/" + name + type).scaledWidth(width);
                 // Mapy miesni sa duze, wiec nie trzymamy ich w pamieci.
                 if (!name.startsWith("m_")) {

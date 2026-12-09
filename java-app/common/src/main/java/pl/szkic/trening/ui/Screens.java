@@ -69,12 +69,12 @@ public class Screens {
             case 1:
                 page.add(Ui.title("Kim jesteś?"));
                 Container people = new Container(new GridLayout(1, 2));
-                people.add(BoxLayout.encloseY(Ui.picture("model_female", 0.44f),
+                people.add(BoxLayout.encloseY(Ui.picture("body_f_goal", 0.44f),
                         Ui.button("Kobieta", profile.male ? "Chip" : "ChipOn", e -> {
                             profile.male = false;
                             step(index);
                         })));
-                people.add(BoxLayout.encloseY(Ui.picture("model_male", 0.44f),
+                people.add(BoxLayout.encloseY(Ui.picture("body_m_goal", 0.44f),
                         Ui.button("Mężczyzna", profile.male ? "ChipOn" : "Chip", e -> {
                             profile.male = true;
                             step(index);
@@ -216,11 +216,11 @@ public class Screens {
         Form f = Ui.form("Plan gotowy");
         Container page = Ui.column();
         Forecast fc = Forecast.twelveWeeks(profile);
-        String model = profile.male ? "model_male" : "model_female";
-        Container now = BoxLayout.encloseY(new Label("TERAZ", "StatLabel"), Ui.picture(model, 0.36f),
+        String model = profile.male ? "body_m_" : "body_f_";
+        Container now = BoxLayout.encloseY(new Label("TERAZ", "StatLabel"), Ui.picture(model + "now", 0.36f),
                 new Label("Tkanka tłuszczowa", "StatNote"), new Label(Scores.range(Scores.bodyFat(profile)), "RepValue"),
                 new Label("Masa mięśniowa", "StatNote"), Ui.level(Scores.muscleLevel(profile, false)));
-        Container goal = BoxLayout.encloseY(new Label("CEL", "StatLabel"), Ui.picture(model, 0.36f),
+        Container goal = BoxLayout.encloseY(new Label("CEL", "StatLabel"), Ui.picture(model + "goal", 0.36f),
                 new Label("Tkanka tłuszczowa", "StatNote"), new Label(Scores.range(Scores.goalBodyFat(profile)), "RepValue"),
                 new Label("Masa mięśniowa", "StatNote"), Ui.level(Scores.muscleLevel(profile, true)));
         now.setUIID("StatCard");
