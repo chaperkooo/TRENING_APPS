@@ -277,14 +277,11 @@ EX.append(E('triceps_ext', 'Prostowanie ramion nad głową', 'ramiona', 'Hantla 
     [S(aN=('fk', 90, 90), aF=('fk', 90, 90), props=[('db', 'N')]),
      S(aN=('fk', 82, 232), aF=('fk', 82, 232), props=[('db', 'N')])]))
 
-EX.append(E('dips', 'Pompki tyłem na ławce', 'ramiona', 'Ławka', [[BENCH]], '2 s w dół · 1 s w górę',
-    ['Dłonie na brzegu ławki, palce w przód.', 'Zginaj łokcie prosto w tył.', 'Biodra blisko ławki.'],
-    'Zbyt głębokie zejście obciąża barki.',
-    [('triceps', 90), ('delts', 45), ('chest', 40)],
-    [S(hip=(75, 27), lN=('ik', 108, 3.5), lF=('ik', 106, 3.5), kp=(0.3, 1), aN=('ik', 67, 22), aF=('ik', 67, 22),
-       ep=(-1, 0.1), fN=15, fF=15, props=[('bench', 40, 69, 19)]),
-     S(hip=(75, 15), lN=('ik', 108, 3.5), lF=('ik', 106, 3.5), kp=(0.3, 1), aN=('ik', 67, 22), aF=('ik', 67, 22),
-       ep=(-1, 0.1), fN=15, fF=15, props=[('bench', 40, 69, 19)])]))
+EX.append(E('close_pushup', 'Pompki wąskie', 'ramiona', NONE, [], '2 s w dół · 1 s w górę',
+    ['Dłonie pod klatką, blisko siebie.', 'Łokcie prowadź blisko tułowia, w tył.', 'Ciało w jednej linii od głowy do pięt.'],
+    'Łokcie uciekające na boki.',
+    [('triceps', 90), ('chest', 60), ('delts', 45), ('abs', 40)],
+    [prone(31.5), prone(12)]))
 
 EX.append(E('pike_pushup', 'Pompki w pozycji V', 'ramiona', MAT, [], '2 s w dół · 1 s w górę',
     ['Biodra wysoko, ciało w kształcie V.', 'Opuszczaj czubek głowy przed dłonie.', 'Wypchnij się do góry.'],

@@ -46,7 +46,7 @@ public final class Planner {
         slot("squat", "squat_goblet", "split", "squat_bw", "sumo_squat", "bulgarian");
         slot("legs2", "split", "squat_bw", "bridge", "lunge_rev", "lunge_fwd", "step_up", "side_lunge");
         slot("push", "bench", "pushup", "floor_press", "knee_pushup", "incline_pushup");
-        slot("push2", "ohp", "pushup", "lateral_raise", "pike_pushup", "dips", "curl", "triceps_ext");
+        slot("push2", "ohp", "pushup", "lateral_raise", "pike_pushup", "close_pushup", "curl", "triceps_ext");
         slot("pull", "pullup", "row_db", "trxrow", "superman", "band_row");
         slot("pull2", "row_db", "trxrow", "superman", "pullup", "band_apart", "band_row");
         slot("hinge", "rdl", "swing", "bridge", "hip_thrust");
