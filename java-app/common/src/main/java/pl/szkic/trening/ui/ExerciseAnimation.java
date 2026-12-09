@@ -24,11 +24,16 @@ class ExerciseAnimation extends Component {
     private int shown = 0;
 
     ExerciseAnimation(Exercise ex, float widthFraction) {
+        this(ex, widthFraction, true);
+    }
+
+    /** withMap=false: sama animacja na cala szerokosc (mape pokazuje ekran obok). */
+    ExerciseAnimation(Exercise ex, float widthFraction, boolean withMap) {
         this.frames = load(ex);
         this.order = ex.sequence();
         this.frameMillis = ex.frameMillis;
         this.widthFraction = widthFraction;
-        this.map = loadMap(ex);
+        this.map = withMap ? loadMap(ex) : null;
         setUIID("Picture");
         setFocusable(false);
     }

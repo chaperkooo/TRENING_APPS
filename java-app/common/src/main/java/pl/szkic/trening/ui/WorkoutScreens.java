@@ -72,7 +72,7 @@ class WorkoutScreens {
         final Planner.Item item = w.current();
         final boolean resting = w.resting();
         Container page = Ui.column();
-        page.add(new ExerciseAnimation(item.exercise, 0.96f));
+        page.add(new ExerciseAnimation(item.exercise, 0.96f, false));
         final Label clock = new Label(clockText(w), "Timer");
         com.codename1.components.SpanLabel name = new com.codename1.components.SpanLabel(
                 (resting ? "ZA CHWILĘ: " : "") + item.exercise.name.toUpperCase());
@@ -89,7 +89,11 @@ class WorkoutScreens {
         todayCard.setUIID("RepCard");
         lastCard.setUIID("RepCard");
         setCard.setUIID("RepCard");
-        page.add(com.codename1.ui.layouts.GridLayout.encloseIn(3, todayCard, lastCard, setCard));
+        // Obok kart z liczbami mapa pracujacych miesni.
+        Container cards = BoxLayout.encloseY(todayCard, lastCard, setCard);
+        Container side = new Container(new com.codename1.ui.layouts.GridLayout(1, 2));
+        side.add(Ui.picture("m_" + item.exercise.id, 0.46f)).add(cards);
+        page.add(side);
         page.add(Ui.text(item.exercise.cues[0]));
         page.add(new Label("POSTĘP TRENINGU · " + (w.exercise + 1) + " z " + w.day.items.size(), "StatLabel"));
         page.add(Ui.progress(w.exercise + 1, w.day.items.size()));
@@ -142,6 +146,15 @@ class WorkoutScreens {
         f.show();
     }
 
+    /** "1 seria", "2 serie", "5 serii". */
+    static String sets(int n) {
+        int last = n % 10, lastTwo = n % 100;
+        if (n == 1) {
+            return "seria";
+        }
+        return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? "serie" : "serii";
+    }
+
     private static String clockText(Workout w) {
         if (w.resting()) {
             return mmss(w.restLeft);
@@ -160,7 +173,7 @@ class WorkoutScreens {
         for (Planner.Item it : w.day.items) {
             app.lastReps.put(it.exercise.id, it.workSeconds > 0 ? it.workSeconds + " s" : it.reps);
         }
-        app.history.add(w.day.name + " · " + min + " min · " + w.setsDone + " serii");
+        app.history.add(w.day.name + " · " + min + " min · " + w.setsDone + " " + sets(w.setsDone));
         if (fromPlan) {
             app.planDone++;
         }
@@ -170,8 +183,16 @@ class WorkoutScreens {
         Form f = Ui.form("Brawo!");
         Container page = Ui.column();
         page.add(Ui.picture("w_seven", 0.94f));
-        page.add(Ui.title("Trening zaliczony"));
-        page.add(new Label(min + " min · " + w.setsDone + " serii", "BigNumber"));
+        page.add(Ui.title("Trening zaliczony!"));
+        page.add(com.codename1.ui.layouts.GridLayout.encloseIn(3,
+                Ui.stat("MINUTY", "" + min, null, false),
+                Ui.stat("SERIE", "" + w.setsDone, null, true),
+                Ui.stat("ĆWICZENIA", "" + w.day.items.size(), null, false)));
+        page.add(com.codename1.ui.layouts.GridLayout.encloseIn(2,
+                Ui.stat("WYNIK SIŁY", "" + pl.szkic.trening.core.Scores.strength(app.profile, app.history.size()),
+                        "na 99 punktów", true),
+                Ui.stat("WSZYSTKIE", "" + app.history.size(), "treningi", false)));
+        page.add(Ui.text("Każdy trening odmładza Twój „wiek mięśni”. Odpocznij i napij się wody."));
         f.add(BorderLayout.CENTER, page);
         f.add(BorderLayout.SOUTH, Ui.button("Gotowe", "Primary", e -> app.main(Screens.TODAY)));
         f.show();
