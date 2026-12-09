@@ -17,6 +17,7 @@ import pl.szkic.trening.core.Planner;
 import pl.szkic.trening.core.Profile;
 import pl.szkic.trening.core.Programs;
 import pl.szkic.trening.core.Scores;
+import com.codename1.io.Preferences;
 
 /** Powitanie, ankieta, podsumowanie i glowne zakladki. */
 public class Screens {
@@ -27,7 +28,7 @@ public class Screens {
     final List<String> history = new ArrayList<String>();
     /** Ostatnio wykonana dawka dla kazdego cwiczenia (do porownania "dzis / ostatnio"). */
     final java.util.Map<String, String> lastReps = new java.util.HashMap<String, String>();
-    int planDone = 0;
+    int planDone = 0, totalMinutes = 0, totalSets = 0;
     private int water = 0;
 
     private final ExerciseScreens exercises = new ExerciseScreens(this);
@@ -231,12 +232,15 @@ public class Screens {
         page.add(Ui.text("Kalorie: " + profile.targetKcal() + " dziennie · białko: " + profile.proteinGrams() + " g"));
         page.add(Ui.text("Tkanka tłuszczowa i prognoza to szacunki z ankiety, nie pomiar ani obietnica. Przy problemach zdrowotnych skonsultuj plan z lekarzem."));
         f.add(BorderLayout.CENTER, page);
-        f.add(BorderLayout.SOUTH, Ui.button("Przejdź do planu", "Primary", e -> main(TODAY)));
+        f.add(BorderLayout.SOUTH, Ui.button("Przejdź do planu", "Primary", e -> {
+            save();
+            main(TODAY);
+        }));
         f.show();
     }
 
     /** Glowny ekran z zakladkami. */
-    void main(int selected) {
+    public void main(int selected) {
         Form f = Ui.form("Szkic");
         Tabs tabs = new Tabs(Component.BOTTOM);
         tabs.setTabUIID("SzkicTab");
@@ -280,7 +284,7 @@ public class Screens {
             cups.setText(water + " z 8 szklanek wody");
             cups.getParent().revalidate();
         }));
-        page.add(Ui.text("Wyzwanie 28 dni: " + planDone + " z " + Planner.build(profile).size() * 4 + " treningów"));
+        page.add(Ui.button("Zmień odpowiedzi w ankiecie", "Secondary", e -> restartSurvey()));
         return page;
     }
 
@@ -315,12 +319,123 @@ public class Screens {
     private Container progressTab() {
         Container page = Ui.column();
         page.add(Ui.heading("Postępy"));
+        page.add(GridLayout.encloseIn(2,
+                Ui.stat("TRENINGI", "" + history.size(), "zrobione", false),
+                Ui.stat("MINUTY", "" + totalMinutes, "łącznie", true)));
+        page.add(GridLayout.encloseIn(2,
+                Ui.stat("SERIE", "" + totalSets, "łącznie", false),
+                Ui.stat("WYNIK SIŁY", "" + Scores.strength(profile, history.size()), "na 99 punktów", true)));
+        int planTotal = Planner.build(profile).size() * 4;
+        page.add(new Label("WYZWANIE 28 DNI · " + Math.min(planDone, planTotal) + " z " + planTotal, "StatLabel"));
+        page.add(Ui.progress(planDone, planTotal));
+        page.add(Ui.heading("Historia"));
         if (history.isEmpty()) {
             page.add(Ui.text("Jeszcze nic. Pierwszy trening czeka na Ciebie."));
         }
-        for (String entry : history) {
-            page.add(Ui.text(entry));
+        for (int i = history.size() - 1; i >= 0; i--) {
+            page.add(Ui.text("✓ " + history.get(i)));
         }
         return page;
+    }
+
+    // ------------------------------------------------------------------ zapis na telefonie
+
+    /** Zapisuje ankiete i postepy, zeby przetrwaly zamkniecie aplikacji. */
+    void save() {
+        Preferences.set("saved", true);
+        Preferences.set("goal", profile.goal);
+        Preferences.set("male", profile.male);
+        Preferences.set("age", profile.age);
+        Preferences.set("height", profile.heightCm);
+        Preferences.set("weight", profile.weightKg);
+        Preferences.set("activity", profile.activity);
+        Preferences.set("experience", profile.experience);
+        Preferences.set("days", profile.daysPerWeek);
+        Preferences.set("minutes", profile.minutes);
+        Preferences.set("place", profile.place);
+        Preferences.set("equipment", join(profile.equipment, "|"));
+        Preferences.set("areas", join(profile.areas, "|"));
+        Preferences.set("history", join(history, "\n"));
+        Preferences.set("planDone", planDone);
+        Preferences.set("totalMinutes", totalMinutes);
+        Preferences.set("totalSets", totalSets);
+        StringBuilder reps = new StringBuilder();
+        for (java.util.Map.Entry<String, String> e : lastReps.entrySet()) {
+            reps.append(e.getKey()).append('=').append(e.getValue()).append('|');
+        }
+        Preferences.set("lastReps", reps.toString());
+    }
+
+    /** Wczytuje zapisane dane; false, gdy aplikacja jest uruchomiona pierwszy raz. */
+    public boolean load() {
+        if (!Preferences.get("saved", false)) {
+            return false;
+        }
+        profile.goal = Preferences.get("goal", profile.goal);
+        profile.male = Preferences.get("male", profile.male);
+        profile.age = Preferences.get("age", profile.age);
+        profile.heightCm = Preferences.get("height", profile.heightCm);
+        profile.weightKg = Preferences.get("weight", profile.weightKg);
+        profile.activity = Preferences.get("activity", profile.activity);
+        profile.experience = Preferences.get("experience", profile.experience);
+        profile.daysPerWeek = Preferences.get("days", profile.daysPerWeek);
+        profile.minutes = Preferences.get("minutes", profile.minutes);
+        profile.place = Preferences.get("place", profile.place);
+        profile.equipment.clear();
+        profile.equipment.addAll(split(Preferences.get("equipment", ""), "|"));
+        profile.areas.clear();
+        for (String a : split(Preferences.get("areas", ""), "|")) {
+            try {
+                profile.areas.add(Integer.valueOf(a));
+            } catch (NumberFormatException ignored) {
+                // stary lub uszkodzony zapis - pomijamy
+            }
+        }
+        history.clear();
+        history.addAll(split(Preferences.get("history", ""), "\n"));
+        planDone = Preferences.get("planDone", 0);
+        totalMinutes = Preferences.get("totalMinutes", 0);
+        totalSets = Preferences.get("totalSets", 0);
+        lastReps.clear();
+        for (String pair : split(Preferences.get("lastReps", ""), "|")) {
+            int eq = pair.indexOf('=');
+            if (eq > 0) {
+                lastReps.put(pair.substring(0, eq), pair.substring(eq + 1));
+            }
+        }
+        return true;
+    }
+
+    /** Ankieta od nowa (dane treningow zostaja). */
+    void restartSurvey() {
+        step(0);
+    }
+
+    private static String join(java.util.Collection<?> items, String sep) {
+        StringBuilder b = new StringBuilder();
+        for (Object o : items) {
+            if (b.length() > 0) {
+                b.append(sep);
+            }
+            b.append(o);
+        }
+        return b.toString();
+    }
+
+    private static List<String> split(String text, String sep) {
+        List<String> out = new ArrayList<String>();
+        int start = 0;
+        while (text.length() > 0) {
+            int i = text.indexOf(sep, start);
+            String part = i < 0 ? text.substring(start) : text.substring(start, i);
+            if (part.length() > 0) {
+                out.add(part);
+            }
+            if (i < 0) {
+                break;
+            }
+            start = i + sep.length();
+        }
+        return out;
     }
 }

@@ -7,6 +7,11 @@ import pl.szkic.trening.ui.Screens;
 public class SzkicApp extends Lifecycle {
     @Override
     public void runApp() {
-        new Screens().welcome();
+        Screens screens = new Screens();
+        if (screens.load()) {
+            screens.main(0);
+        } else {
+            screens.welcome();
+        }
     }
 }

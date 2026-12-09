@@ -127,6 +127,18 @@ final class Ui {
         return c;
     }
 
+    /** Pasek postepu (np. wyzwanie 28 dni). */
+    static Container progress(int done, int total) {
+        Container c = new Container(new com.codename1.ui.layouts.GridLayout(1, 20));
+        int on = total <= 0 ? 0 : Math.min(20, done * 20 / total);
+        for (int i = 0; i < 20; i++) {
+            Label l = new Label(" ");
+            l.setUIID(i < on ? "LevelOn" : "LevelOff");
+            c.add(l);
+        }
+        return c;
+    }
+
     private Ui() {
     }
 }

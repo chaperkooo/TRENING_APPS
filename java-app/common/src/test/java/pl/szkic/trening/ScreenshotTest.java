@@ -28,15 +28,26 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 @CodenameOneTest
 class ScreenshotTest {
     static {
-        System.setProperty("cn1.javase.pixelMilliRatio", "16");
+        // Okolo polowy gestosci telefonu: ekran 540 x 1170 to ok. 67 x 146 mm, jak typowy telefon.
+        System.setProperty("cn1.javase.pixelMilliRatio", "8");
+        com.codename1.impl.javase.JavaSEPort.setDefaultPixelMilliRatio(8.0);
     }
 
     private static final File OUT = new File("target/screens");
     private int counter = 0;
+    private final Screens app = new Screens();
 
     @Test
     void walkThroughApp() throws Exception {
         OUT.mkdirs();
+        javax.swing.SwingUtilities.invokeAndWait(() -> {
+            for (java.awt.Frame f : java.awt.Frame.getFrames()) {
+                f.setExtendedState(java.awt.Frame.NORMAL);
+                f.setSize(540, 1170);
+                f.validate();
+            }
+        });
+        Thread.sleep(1500);
         edt(() -> {
             try {
                 Resources nat = Resources.open("/AndroidMaterialTheme.res");
@@ -50,7 +61,7 @@ class ScreenshotTest {
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
-            new Screens().welcome();
+            app.welcome();
         });
         snap("welcome");
         tap("Zaczynamy");
@@ -79,12 +90,7 @@ class ScreenshotTest {
         snap("cwiczenie_pompki");
         scrollDown();
         snap("cwiczenie_pompki_dol");
-        edt(() -> {
-            Form f = Display.getInstance().getCurrent();
-            f.getBackCommand().actionPerformed(null);
-        });
-        Thread.sleep(500);
-        edt(() -> tabs(Display.getInstance().getCurrent()).setSelectedIndex(0));
+        edt(() -> app.main(0));
         tap("Start · ok.");
         snap("lista_treningu");
         tap("Start treningu");

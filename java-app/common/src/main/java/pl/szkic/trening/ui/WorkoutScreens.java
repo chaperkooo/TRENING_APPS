@@ -157,6 +157,9 @@ class WorkoutScreens {
         if (fromPlan) {
             app.planDone++;
         }
+        app.totalMinutes += min;
+        app.totalSets += w.setsDone;
+        app.save();
         Form f = Ui.form("Brawo!");
         Container page = Ui.column();
         page.add(Ui.picture("w_seven", 0.94f));
