@@ -106,6 +106,27 @@ final class Ui {
         return l;
     }
 
+    /** Karta z duza liczba, np. "WYNIK SILY 74". */
+    static Container stat(String label, String value, String note, boolean blue) {
+        Container c = BoxLayout.encloseY(new Label(label, "StatLabel"), new Label(value, blue ? "StatValueBlue" : "StatValue"));
+        if (note != null) {
+            c.add(new Label(note, "StatNote"));
+        }
+        c.setUIID("StatCard");
+        return c;
+    }
+
+    /** Pasek poziomu z pieciu kresek. */
+    static Container level(int on) {
+        Container c = new Container(new com.codename1.ui.layouts.GridLayout(1, 5));
+        for (int i = 0; i < 5; i++) {
+            Label l = new Label(" ");
+            l.setUIID(i < on ? "LevelOn" : "LevelOff");
+            c.add(l);
+        }
+        return c;
+    }
+
     private Ui() {
     }
 }

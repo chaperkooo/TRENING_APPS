@@ -73,16 +73,29 @@ class WorkoutScreens {
         final boolean resting = w.resting();
         Container page = Ui.column();
         page.add(new ExerciseAnimation(item.exercise, 0.96f));
-        page.add(Ui.title((resting ? "Za chwilę: " : "") + item.exercise.name));
-        page.add(new Label((item.sets > 1 ? "Seria " + w.set + " / " + item.sets + " · " : "") + item.reps, "Body"));
         final Label clock = new Label(clockText(w), "Timer");
-        page.add(clock);
+        com.codename1.components.SpanLabel name = new com.codename1.components.SpanLabel(
+                (resting ? "ZA CHWILĘ: " : "") + item.exercise.name.toUpperCase());
+        name.setTextUIID("ExerciseTitle");
+        Container head = new Container(new BorderLayout());
+        head.add(BorderLayout.CENTER, name).add(BorderLayout.EAST, clock);
+        page.add(head);
+        String today = item.workSeconds > 0 ? item.workSeconds + " s" : item.reps;
+        String last = app.lastReps.containsKey(item.exercise.id) ? app.lastReps.get(item.exercise.id) : "—";
+        Container todayCard = BoxLayout.encloseY(new Label("DZIŚ", "RepLabel"), new Label(today, "RepValue"));
+        Container lastCard = BoxLayout.encloseY(new Label("OSTATNIO", "RepLabel"), new Label(last, "RepValue"));
+        Container setCard = BoxLayout.encloseY(new Label("SERIA", "RepLabel"),
+                new Label(w.set + " / " + item.sets, "RepValue"));
+        todayCard.setUIID("RepCard");
+        lastCard.setUIID("RepCard");
+        setCard.setUIID("RepCard");
+        page.add(com.codename1.ui.layouts.GridLayout.encloseIn(3, todayCard, lastCard, setCard));
         page.add(Ui.text(item.exercise.cues[0]));
         f.add(BorderLayout.CENTER, page);
 
         final UITimer[] timer = new UITimer[1];
         final int exercise = w.exercise, set = w.set;
-        String label = resting ? "Pomiń przerwę" : w.timed() ? (w.paused ? "▶ Wznów" : "❚❚ Pauza") : "✓ Seria zrobiona";
+        String label = resting ? "❚❚ PRZERWA · Pomiń przerwę" : w.timed() ? (w.paused ? "▶ Wznów" : "❚❚ Pauza") : "✓ Seria zrobiona";
         final Button main = new Button(label);
         main.setUIID("Primary");
         main.addActionListener(e -> {
@@ -124,14 +137,22 @@ class WorkoutScreens {
 
     private static String clockText(Workout w) {
         if (w.resting()) {
-            return "Przerwa " + w.restLeft + " s";
+            return mmss(w.restLeft);
         }
-        return w.timed() ? w.workLeft + " s" : "Twoje tempo";
+        return w.timed() ? mmss(w.workLeft) : "";
+    }
+
+    private static String mmss(int seconds) {
+        int s = seconds % 60;
+        return seconds / 60 + ":" + (s < 10 ? "0" : "") + s;
     }
 
     private void done(Workout w, boolean fromPlan) {
         Display.getInstance().setScreenSaverEnabled(true);
         int min = Math.max(1, Math.round(w.elapsed / 60f));
+        for (Planner.Item it : w.day.items) {
+            app.lastReps.put(it.exercise.id, it.workSeconds > 0 ? it.workSeconds + " s" : it.reps);
+        }
         app.history.add(w.day.name + " · " + min + " min · " + w.setsDone + " serii");
         if (fromPlan) {
             app.planDone++;

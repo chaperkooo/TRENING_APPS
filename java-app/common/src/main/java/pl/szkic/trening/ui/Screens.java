@@ -16,6 +16,7 @@ import pl.szkic.trening.core.Forecast;
 import pl.szkic.trening.core.Planner;
 import pl.szkic.trening.core.Profile;
 import pl.szkic.trening.core.Programs;
+import pl.szkic.trening.core.Scores;
 
 /** Powitanie, ankieta, podsumowanie i glowne zakladki. */
 public class Screens {
@@ -24,6 +25,8 @@ public class Screens {
 
     final Profile profile = new Profile();
     final List<String> history = new ArrayList<String>();
+    /** Ostatnio wykonana dawka dla kazdego cwiczenia (do porownania "dzis / ostatnio"). */
+    final java.util.Map<String, String> lastReps = new java.util.HashMap<String, String>();
     int planDone = 0;
     private int water = 0;
 
@@ -36,7 +39,7 @@ public class Screens {
         page.add(Ui.picture("w_seven", 0.94f));
         page.add(Ui.title("Twoje ciało, Twój plan"));
         page.add(Ui.text("Odpowiedz na kilka pytań. Ułożymy treningi pod Twój cel, czas i sprzęt."));
-        page.add(Ui.text("57 ćwiczeń z animacjami 3D · 8 gotowych treningów"));
+        page.add(Ui.text("57 ćwiczeń z animacjami i mapą mięśni · 8 gotowych treningów"));
         f.add(BorderLayout.CENTER, page);
         f.add(BorderLayout.SOUTH, Ui.button("Zaczynamy", "Primary", e -> step(0)));
         f.show();
@@ -208,12 +211,25 @@ public class Screens {
         Form f = Ui.form("Plan gotowy");
         Container page = Ui.column();
         Forecast fc = Forecast.twelveWeeks(profile);
-        page.add(Ui.title(Profile.GOALS[profile.goal]));
+        String model = profile.male ? "model_male" : "model_female";
+        Container now = BoxLayout.encloseY(new Label("TERAZ", "StatLabel"), Ui.picture(model, 0.36f),
+                new Label("Tkanka tłuszczowa", "StatNote"), new Label(Scores.range(Scores.bodyFat(profile)), "RepValue"),
+                new Label("Masa mięśniowa", "StatNote"), Ui.level(Scores.muscleLevel(profile, false)));
+        Container goal = BoxLayout.encloseY(new Label("CEL", "StatLabel"), Ui.picture(model, 0.36f),
+                new Label("Tkanka tłuszczowa", "StatNote"), new Label(Scores.range(Scores.goalBodyFat(profile)), "RepValue"),
+                new Label("Masa mięśniowa", "StatNote"), Ui.level(Scores.muscleLevel(profile, true)));
+        now.setUIID("StatCard");
+        goal.setUIID("StatCard");
+        page.add(GridLayout.encloseIn(2, now, goal));
+        page.add(Ui.title("Twój plan jest gotowy!"));
+        page.add(GridLayout.encloseIn(2, Ui.stat("POZIOM", Profile.EXPERIENCE[profile.experience], null, false),
+                Ui.stat("CEL", Profile.GOALS[profile.goal].split(" ")[0], null, true)));
+        page.add(Ui.text(Profile.GOALS[profile.goal]));
         page.add(Ui.text("Prognoza na 12 tygodni — " + fc.metric));
         page.add(new Label(fc.range, "BigNumber"));
         page.add(Ui.text(profile.daysPerWeek + " treningi × " + profile.minutes + " min · " + Profile.PLACES[profile.place]));
         page.add(Ui.text("Kalorie: " + profile.targetKcal() + " dziennie · białko: " + profile.proteinGrams() + " g"));
-        page.add(Ui.text("To zakres orientacyjny, nie obietnica. Przy problemach zdrowotnych skonsultuj plan z lekarzem."));
+        page.add(Ui.text("Tkanka tłuszczowa i prognoza to szacunki z ankiety, nie pomiar ani obietnica. Przy problemach zdrowotnych skonsultuj plan z lekarzem."));
         f.add(BorderLayout.CENTER, page);
         f.add(BorderLayout.SOUTH, Ui.button("Przejdź do planu", "Primary", e -> main(TODAY)));
         f.show();
@@ -241,8 +257,17 @@ public class Screens {
     private Container todayTab() {
         Container page = Ui.column();
         final Planner.Day today = nextDay();
-        page.add(Ui.heading("Dzisiaj"));
-        page.add(Ui.picture(profile.male ? "model_male" : "model_female", 0.6f));
+        page.add(Ui.heading("Cześć!"));
+        page.add(GridLayout.encloseIn(2,
+                Ui.stat("WYNIK SIŁY", "" + Scores.strength(profile, history.size()), "na 99 punktów", false),
+                Ui.stat("WIEK MIĘŚNI", "" + Scores.muscleAge(profile, history.size()), "Twój wiek: " + profile.age, true)));
+        page.add(new Label("Szacunek z ankiety i treningów, nie badanie.", "StatNote"));
+        String first = today.items.isEmpty() ? "plank" : today.items.get(0).exercise.id;
+        com.codename1.ui.Button card = Ui.button("DZISIAJ · " + today.focus, "Card", e -> workouts.day(today, TODAY, true));
+        card.setIcon(Ui.image("a_" + first + "_0", 0.9f));
+        card.setTextPosition(Component.BOTTOM);
+        page.add(card);
+        page.add(new Label(today.items.size() + " ćwiczeń · " + Profile.PLACES[profile.place], "CardInfo"));
         page.add(Ui.button(today.focus + " · ok. " + profile.minutes + " min  ▶", "Primary",
                 e -> workouts.day(today, TODAY, true)));
         page.add(Ui.heading("Szybki trening"));
