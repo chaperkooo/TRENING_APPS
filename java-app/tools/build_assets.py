@@ -124,6 +124,8 @@ def main():
         print(e['id'], flush=True)
     for key, spec in COVERS.items():
         cover(key, *spec)
+    import photo_frames
+    print('zdjecia:', ', '.join(photo_frames.build(EX)))
     write_catalog()
     print(len(EX), 'cwiczen,', len(glob.glob(os.path.join(RES, '*.jpg'))), 'obrazkow')
 

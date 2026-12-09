@@ -6,7 +6,7 @@ Aplikacja w Kotlinie w tym repozytorium została bez zmian.
 ## Co działa
 - Powitanie, ankieta, podsumowanie z prognozą.
 - Zakładki: Dzisiaj, Plan, Treningi, Ćwiczenia, Postępy.
-- 57 ćwiczeń z animacjami 3D, opisem techniki i częstym błędem.
+- 57 ćwiczeń z animacjami (8 z realistycznym mężczyzną z Midjourney, reszta z prostą postacią 3D), obok animacji mapa mięśni, opisem techniki i częstym błędem.
 - Mapy mięśni na realistycznej postaci (przód i tył, obrazy z Midjourney): czerwony to mięśnie główne, pomarańczowy pomocnicze, żółty w mniejszym stopniu.
 - 8 gotowych treningów z okładkami.
 - Trening z przerwami, odliczaniem czasu i pauzą.
@@ -19,6 +19,7 @@ Układ ćwiczeń nie był sprawdzany przez trenera.
 - `rig.py` — szkielet i klatki pośrednie, `scene3d.py` — ciało, sprzęt i kamera, `r3d.c` — renderowanie,
 - `build_assets.py` — tworzy wszystkie obrazki i plik `Catalog.java`,
 - `sheet.py` — arkusz do szybkiego obejrzenia ćwiczeń,
+- `photo_frames.py` i folder `photos` — ćwiczenia z realistycznym mężczyzną z Midjourney (pozycja startowa i końcowa); na razie 8 ćwiczeń, reszta to postać 3D,
 - `muscle_maps.py` i folder `anatomy` — mapy mięśni (same mapy odtwarza `python3 muscle_maps.py`).
 
 Odtworzenie obrazków (Python 3, Pillow, gcc, czcionka DejaVu; kilka minut): w folderze `tools`

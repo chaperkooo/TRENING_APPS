@@ -10,7 +10,7 @@ import com.codename1.ui.geom.Dimension;
 import java.io.IOException;
 import pl.szkic.trening.core.Exercise;
 
-/** Odtwarza klatki a_<id>_<n>.jpg w petli. */
+/** Odtwarza klatki a_<id>_<n>.jpg w petli, a obok pokazuje mape miesni m_<id>.jpg. */
 class ExerciseAnimation extends Component {
     private static String cachedId;
     private static Image[] cachedFrames;
@@ -19,6 +19,7 @@ class ExerciseAnimation extends Component {
     private final int[] order;
     private final int frameMillis;
     private final float widthFraction;
+    private final Image map;
     private final long start = System.currentTimeMillis();
     private int shown = 0;
 
@@ -27,6 +28,7 @@ class ExerciseAnimation extends Component {
         this.order = ex.sequence();
         this.frameMillis = ex.frameMillis;
         this.widthFraction = widthFraction;
+        this.map = loadMap(ex);
         setUIID("Picture");
         setFocusable(false);
     }
@@ -48,10 +50,24 @@ class ExerciseAnimation extends Component {
         return out;
     }
 
+    private static Image loadMap(Exercise ex) {
+        try {
+            return Image.createImage("/m_" + ex.id + ".jpg");
+        } catch (IOException e) {
+            Log.e(e);
+            return null;
+        }
+    }
+
+    /** Szerokosc mapy miesni wzgledem wysokosci. */
+    private float mapAspect() {
+        return map == null ? 0f : map.getWidth() / (float) map.getHeight();
+    }
+
     @Override
     protected Dimension calcPreferredSize() {
         int w = (int) (Display.getInstance().getDisplayWidth() * widthFraction);
-        return new Dimension(w, w * 3 / 4);
+        return new Dimension(w, (int) (w / (4f / 3f + mapAspect())));
     }
 
     @Override
@@ -60,13 +76,18 @@ class ExerciseAnimation extends Component {
         if (img == null) {
             return;
         }
-        int w = getWidth();
-        int h = w * 3 / 4;
+        int h = (int) (getWidth() / (4f / 3f + mapAspect()));
         if (h > getHeight()) {
             h = getHeight();
-            w = h * 4 / 3;
         }
-        g.drawImage(img, getX() + (getWidth() - w) / 2, getY() + (getHeight() - h) / 2, w, h);
+        int animW = h * 4 / 3;
+        int mapW = (int) (h * mapAspect());
+        int x = getX() + (getWidth() - animW - mapW) / 2;
+        int y = getY() + (getHeight() - h) / 2;
+        g.drawImage(img, x, y, animW, h);
+        if (map != null) {
+            g.drawImage(map, x + animW, y, mapW, h);
+        }
     }
 
     @Override
