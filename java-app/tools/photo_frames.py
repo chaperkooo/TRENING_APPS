@@ -38,12 +38,12 @@ def ids():
 COVERS = {
     'seven': ('squat_bw', 'end', (255, 120, 70)),
     'abs': ('crunch', 'end', (255, 190, 40)),
-    'glutes': ('lunge_rev', 'end', (255, 70, 170)),
-    'upper': ('pushup', 'start', (70, 130, 255)),
+    'glutes': ('bulgarian', 'end', (255, 70, 170)),
+    'upper': ('ohp', 'end', (70, 130, 255)),
     'hiit': ('split', 'end', (255, 60, 90)),
-    'stretch': ('bridge', 'end', (40, 230, 170)),
-    'back': ('birddog', 'end', (160, 100, 255)),
-    'dumbbell': ('ohp', 'end', (40, 200, 255)),
+    'stretch': ('side_lunge', 'end', (40, 230, 170)),
+    'back': ('band_row', 'end', (160, 100, 255)),
+    'dumbbell': ('lateral_raise', 'end', (40, 200, 255)),
 }
 
 

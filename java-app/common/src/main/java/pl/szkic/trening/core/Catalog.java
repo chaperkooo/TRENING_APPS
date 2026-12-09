@@ -175,11 +175,11 @@ public final class Catalog {
                 "Rozchodzące się na boki łokcie.",
                 new String[]{"triceps", "delts", "abs"}, new int[]{95, 25, 20},
                 7, true, 110));
-        add(new Exercise("dips", "Pompki tyłem na ławce", "ramiona", "Ławka",
-                new String[][]{{"Ławka"}}, "2 s w dół · 1 s w górę", false, false,
-                new String[]{"Dłonie na brzegu ławki, palce w przód.", "Zginaj łokcie prosto w tył.", "Biodra blisko ławki."},
-                "Zbyt głębokie zejście obciąża barki.",
-                new String[]{"triceps", "delts", "chest"}, new int[]{90, 45, 40},
+        add(new Exercise("close_pushup", "Pompki wąskie", "ramiona", "Bez sprzętu",
+                new String[][]{}, "2 s w dół · 1 s w górę", false, false,
+                new String[]{"Dłonie pod klatką, blisko siebie.", "Łokcie prowadź blisko tułowia, w tył.", "Ciało w jednej linii od głowy do pięt."},
+                "Łokcie uciekające na boki.",
+                new String[]{"triceps", "chest", "delts", "abs"}, new int[]{90, 60, 45, 40},
                 7, true, 110));
         add(new Exercise("pike_pushup", "Pompki w pozycji V", "ramiona", "Bez sprzętu · mata",
                 new String[][]{}, "2 s w dół · 1 s w górę", false, false,
