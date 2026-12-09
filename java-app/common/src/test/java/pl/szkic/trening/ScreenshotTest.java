@@ -95,9 +95,9 @@ class ScreenshotTest {
         snap("lista_treningu");
         tap("Start treningu");
         snap("trening_przygotowanie");
-        tap("Pomiń przerwę");
+        tapAny("Pomiń przerwę");
         snap("trening_cwiczenie");
-        tap("Seria zrobiona");
+        tapAny("Seria zrobiona");
         snap("trening_przerwa");
         for (int i = 0; i < 40 && Display.getInstance().getCurrent().getTitle().startsWith("Ćwiczenie"); i++) {
             tapAny("Pomiń ćwiczenie");

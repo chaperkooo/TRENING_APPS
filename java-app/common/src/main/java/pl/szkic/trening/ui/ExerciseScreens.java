@@ -65,7 +65,7 @@ class ExerciseScreens {
         }
         page.add(new Label("Częsty błąd", "Mistake"));
         page.add(Ui.text(ex.mistake));
-        page.add(Ui.heading("Mięśnie w 3D"));
+        page.add(Ui.heading("Pracujące mięśnie"));
         page.add(Ui.picture("m_" + ex.id, 0.92f));
         page.add(Ui.text("Czerwony: główne · pomarańczowy: pomocnicze · żółty: w mniejszym stopniu"));
         for (int i = 0; i < ex.muscles.length; i++) {

@@ -91,6 +91,13 @@ class WorkoutScreens {
         setCard.setUIID("RepCard");
         page.add(com.codename1.ui.layouts.GridLayout.encloseIn(3, todayCard, lastCard, setCard));
         page.add(Ui.text(item.exercise.cues[0]));
+        page.add(new Label("POSTĘP TRENINGU · " + (w.exercise + 1) + " z " + w.day.items.size(), "StatLabel"));
+        page.add(Ui.progress(w.exercise + 1, w.day.items.size()));
+        if (w.exercise + 1 < w.day.items.size()) {
+            Planner.Item next = w.day.items.get(w.exercise + 1);
+            page.add(Ui.row(next.exercise.id, "Następne: " + next.exercise.name,
+                    next.workSeconds > 0 ? next.workSeconds + " s" : next.reps + " powt.", null));
+        }
         f.add(BorderLayout.CENTER, page);
 
         final UITimer[] timer = new UITimer[1];

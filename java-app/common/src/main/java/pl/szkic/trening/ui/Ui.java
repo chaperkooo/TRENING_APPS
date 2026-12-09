@@ -57,7 +57,9 @@ final class Ui {
     static Button button(String text, String uiid, ActionListener action) {
         Button b = new Button(text);
         b.setUIID(uiid);
-        b.addActionListener(action);
+        if (action != null) {
+            b.addActionListener(action);
+        }
         return b;
     }
 
@@ -65,7 +67,9 @@ final class Ui {
         MultiButton b = new MultiButton(title);
         b.setUIID(selected ? "OptionOn" : "Option");
         b.setTextLine2(subtitle);
-        b.addActionListener(action);
+        if (action != null) {
+            b.addActionListener(action);
+        }
         return b;
     }
 
@@ -108,7 +112,9 @@ final class Ui {
 
     /** Karta z duza liczba, np. "WYNIK SILY 74". */
     static Container stat(String label, String value, String note, boolean blue) {
-        Container c = BoxLayout.encloseY(new Label(label, "StatLabel"), new Label(value, blue ? "StatValueBlue" : "StatValue"));
+        // Krotkie liczby duzo, dluzsze slowa mniejsza czcionka, zeby sie miescily.
+        String style = value.length() <= 4 ? (blue ? "StatValueBlue" : "StatValue") : (blue ? "StatTextBlue" : "StatText");
+        Container c = BoxLayout.encloseY(new Label(label, "StatLabel"), new Label(value, style));
         if (note != null) {
             c.add(new Label(note, "StatNote"));
         }

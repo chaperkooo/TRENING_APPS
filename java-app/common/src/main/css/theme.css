@@ -41,8 +41,11 @@ OptionOn { background-color: #1E2A78; padding: 2.5mm; margin: 1mm; border: 0.5mm
 MultiLine1 { color: #FFFFFF; font-family: "native:MainBold"; font-size: 3.6mm; background-color: transparent; }
 MultiLine2 { color: #A9B1E0; font-size: 3mm; background-color: transparent; }
 
-Chip { background-color: #161D4F; color: #C8CFF5; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
-ChipOn { background-color: #2D5BFF; color: #FFFFFF; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
+Chip { background-color: #161D4F; color: #C8CFF5; font-family: "native:MainBold"; font-size: 3.4mm; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
+ChipOn { background-color: #2D5BFF; color: #FFFFFF; font-family: "native:MainBold"; font-size: 3.4mm; text-align: center; padding: 3mm; margin: 1mm; border-radius: 4mm; }
+StatText { background-color: transparent; font-family: "native:MainBold"; font-size: 4.6mm; color: #FFFFFF; padding: 0.5mm; }
+StatTextBlue { background-color: transparent; font-family: "native:MainBold"; font-size: 4.6mm; color: #5C82FF; padding: 0.5mm; }
+Hero { background-color: transparent; font-family: "native:MainBold"; font-size: 8mm; color: #FFFFFF; padding: 2mm 1mm 1mm 1mm; }
 
 /* Karty z liczbami na ekranie glownym. */
 StatCard { background-color: #161D4F; padding: 2.5mm; margin: 1mm; border-radius: 4mm; }

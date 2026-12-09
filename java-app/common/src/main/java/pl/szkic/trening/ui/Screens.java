@@ -38,9 +38,13 @@ public class Screens {
         Form f = Ui.form("SZKIC");
         Container page = Ui.column();
         page.add(Ui.picture("w_seven", 0.94f));
-        page.add(Ui.title("Twoje ciało, Twój plan"));
-        page.add(Ui.text("Odpowiedz na kilka pytań. Ułożymy treningi pod Twój cel, czas i sprzęt."));
-        page.add(Ui.text("57 ćwiczeń z animacjami i mapą mięśni · 8 gotowych treningów"));
+        com.codename1.components.SpanLabel hero = new com.codename1.components.SpanLabel("Twoje ciało, Twój plan");
+        hero.setTextUIID("Hero");
+        page.add(hero);
+        page.add(Ui.text("Odpowiedz na 9 krótkich pytań. Ułożymy treningi pod Twój cel, czas i sprzęt."));
+        page.add(GridLayout.encloseIn(3, Ui.stat("ĆWICZENIA", "57", "z mapą mięśni", false),
+                Ui.stat("TRENINGI", "8", "gotowych", true), Ui.stat("ANKIETA", "2", "minuty", false)));
+        page.add(Ui.text("✓ Plan tygodnia dopasowany do Ciebie\n✓ Trening z zegarem i przerwami\n✓ Postępy zapisane w telefonie"));
         f.add(BorderLayout.CENTER, page);
         f.add(BorderLayout.SOUTH, Ui.button("Zaczynamy", "Primary", e -> step(0)));
         f.show();
