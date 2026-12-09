@@ -74,3 +74,6 @@ MuscleLight { background-color: transparent; font-family: "native:MainBold"; fon
 SzkicTab { background-color: #0E1440; color: #7F88C0; font-family: "native:MainRegular"; font-size: 2.6mm; text-align: center; padding: 2.5mm 0.3mm; margin: 0; }
 SzkicTab.selected { background-color: #0E1440; color: #FFFFFF; font-family: "native:MainBold"; font-size: 2.6mm; text-align: center; padding: 2.5mm 0.3mm; margin: 0; border-bottom: 0.6mm solid #2D5BFF; }
 SzkicTab.pressed { background-color: #161D4F; color: #FFFFFF; font-size: 2.6mm; text-align: center; padding: 2.5mm 0.3mm; margin: 0; }
+Form { background-color: #0A0F2E; }
+ContentPane { background-color: #0A0F2E; padding: 0; margin: 0; }
+Container { background-color: transparent; }

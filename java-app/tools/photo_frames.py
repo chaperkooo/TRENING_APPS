@@ -82,7 +82,10 @@ def build(exercises):
             # Krotkie przejscie w srodku: wiekszosc czasu widac wyrazna pozycje.
             t = min(1.0, max(0.0, (t - 0.3) / 0.4))
             Image.blend(a, b, t).save(os.path.join(RES, 'a_%s_%d.jpg' % (ex_id, i)), 'JPEG', quality=84)
-        fit(end, (240, 180)).save(os.path.join(RES, 't_%s.jpg' % ex_id), 'JPEG', quality=84)
+        # Miniatura: przyciety srodek, zeby postac byla wieksza na liscie.
+        w, h = end.size
+        zoom = end.crop((int(w * 0.17), int(h * 0.12), int(w * 0.83), int(h * 0.98)))
+        fit(zoom, (240, 180)).save(os.path.join(RES, 't_%s.jpg' % ex_id), 'JPEG', quality=86)
         done.append(ex_id)
     for key, (ex_id, which, accent) in COVERS.items():
         path = os.path.join(PHOTOS, '%s_%s.png' % (ex_id, which))
