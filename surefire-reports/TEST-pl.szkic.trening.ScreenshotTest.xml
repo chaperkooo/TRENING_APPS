@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="pl.szkic.trening.ScreenshotTest" time="42.487" tests="1" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="sun.awt.enableExtraMouseButtons" value="true"/>
+    <property name="java.class.path" value="/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase/target/test-classes:/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase/target/classes:/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/common/target/classes:/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/common/target/szkic-common-1.0-SNAPSHOT-tests.jar:/home/runner/.m2/repository/com/codenameone/codenameone-core/7.0.267/codenameone-core-7.0.267.jar:/home/runner/.m2/repository/com/codenameone/codenameone-javase/7.0.267/codenameone-javase-7.0.267.jar:/home/runner/.m2/repository/me/friwi/jcefmaven/146.0.10/jcefmaven-146.0.10.jar:/home/runner/.m2/repository/me/friwi/jcef-api/jcef-d3de827+cef-146.0.10+g8219561+chromium-146.0.7680.179/jcef-api-jcef-d3de827+cef-146.0.10+g8219561+chromium-146.0.7680.179.jar:/home/runner/.m2/repository/me/friwi/jogl-all/v2.4.0/jogl-all-v2.4.0.jar:/home/runner/.m2/repository/me/friwi/gluegen-rt/v2.4.0/gluegen-rt-v2.4.0.jar:/home/runner/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/home/runner/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/home/runner/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/home/runner/.m2/repository/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar:/home/runner/.m2/repository/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar:/home/runner/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/home/runner/.m2/repository/com/codenameone/sqlite-jdbc/7.0.267/sqlite-jdbc-7.0.267.jar:/home/runner/.m2/repository/com/jhlabs/filters/2.0.235-1/filters-2.0.235-1.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all-main/2.6.0/jogl-all-main-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-android-aarch64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-android-x86_64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-freebsd-amd64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-amd64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-armv6hf.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-aarch64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-macosx-universal.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-windows-amd64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt-main/2.6.0/gluegen-rt-main-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-android-aarch64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-android-x86_64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-freebsd-amd64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-amd64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-armv6hf.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-aarch64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-macosx-universal.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-windows-amd64.jar:/home/runner/.m2/repository/antlr/antlr/2.7.7/antlr-2.7.7.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg-platform/7.1-1.5.11/ffmpeg-platform-7.1-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/javacpp-platform/1.5.11/javacpp-platform-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-android-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-android-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-ios-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-ios-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-linux-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-linux-ppc64le.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-linux-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-macosx-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-macosx-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-windows-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-android-arm64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-android-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-linux-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-linux-arm64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-macosx-arm64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-macosx-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-windows-x86_64.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter/5.9.3/junit-jupiter-5.9.3.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.9.3/junit-jupiter-api-5.9.3.jar:/home/runner/.m2/repository/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-commons/1.9.3/junit-platform-commons-1.9.3.jar:/home/runner/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.9.3/junit-jupiter-params-5.9.3.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.9.3/junit-jupiter-engine-5.9.3.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-engine/1.9.3/junit-platform-engine-1.9.3.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="codename1.platform" value="javase"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="sun.font.fontmanager" value="sun.awt.X11FontManager"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Etc/UTC"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="apple.laf.useScreenMenuBar" value="true"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/temurin-17-jdk-amd64/lib"/>
+    <property name="sun.java.command" value="/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase/target/surefire/surefirebooter11371783675330390702.jar /home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase/target/surefire 2026-12-10T10-04-37_200-jvmRun1 surefire7043465054423018753tmp surefire_112617111669493921402tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="ScreenshotTest"/>
+    <property name="surefire.test.class.path" value="/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase/target/test-classes:/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase/target/classes:/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/common/target/classes:/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/common/target/szkic-common-1.0-SNAPSHOT-tests.jar:/home/runner/.m2/repository/com/codenameone/codenameone-core/7.0.267/codenameone-core-7.0.267.jar:/home/runner/.m2/repository/com/codenameone/codenameone-javase/7.0.267/codenameone-javase-7.0.267.jar:/home/runner/.m2/repository/me/friwi/jcefmaven/146.0.10/jcefmaven-146.0.10.jar:/home/runner/.m2/repository/me/friwi/jcef-api/jcef-d3de827+cef-146.0.10+g8219561+chromium-146.0.7680.179/jcef-api-jcef-d3de827+cef-146.0.10+g8219561+chromium-146.0.7680.179.jar:/home/runner/.m2/repository/me/friwi/jogl-all/v2.4.0/jogl-all-v2.4.0.jar:/home/runner/.m2/repository/me/friwi/gluegen-rt/v2.4.0/gluegen-rt-v2.4.0.jar:/home/runner/.m2/repository/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar:/home/runner/.m2/repository/commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar:/home/runner/.m2/repository/org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar:/home/runner/.m2/repository/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar:/home/runner/.m2/repository/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar:/home/runner/.m2/repository/commons-io/commons-io/2.20.0/commons-io-2.20.0.jar:/home/runner/.m2/repository/com/codenameone/sqlite-jdbc/7.0.267/sqlite-jdbc-7.0.267.jar:/home/runner/.m2/repository/com/jhlabs/filters/2.0.235-1/filters-2.0.235-1.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all-main/2.6.0/jogl-all-main-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-android-aarch64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-android-x86_64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-freebsd-amd64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-amd64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-armv6hf.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-linux-aarch64.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-macosx-universal.jar:/home/runner/.m2/repository/org/jogamp/jogl/jogl-all/2.6.0/jogl-all-2.6.0-natives-windows-amd64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt-main/2.6.0/gluegen-rt-main-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-android-aarch64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-android-x86_64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-freebsd-amd64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-amd64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-armv6hf.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-linux-aarch64.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-macosx-universal.jar:/home/runner/.m2/repository/org/jogamp/gluegen/gluegen-rt/2.6.0/gluegen-rt-2.6.0-natives-windows-amd64.jar:/home/runner/.m2/repository/antlr/antlr/2.7.7/antlr-2.7.7.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg-platform/7.1-1.5.11/ffmpeg-platform-7.1-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/javacpp-platform/1.5.11/javacpp-platform-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-android-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-android-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-ios-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-ios-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-linux-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-linux-ppc64le.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-linux-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-macosx-arm64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-macosx-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/javacpp/1.5.11/javacpp-1.5.11-windows-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-android-arm64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-android-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-linux-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-linux-arm64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-macosx-arm64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-macosx-x86_64.jar:/home/runner/.m2/repository/org/bytedeco/ffmpeg/7.1-1.5.11/ffmpeg-7.1-1.5.11-windows-x86_64.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter/5.9.3/junit-jupiter-5.9.3.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.9.3/junit-jupiter-api-5.9.3.jar:/home/runner/.m2/repository/org/opentest4j/opentest4j/1.2.0/opentest4j-1.2.0.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-commons/1.9.3/junit-platform-commons-1.9.3.jar:/home/runner/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.9.3/junit-jupiter-params-5.9.3.jar:/home/runner/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.9.3/junit-jupiter-engine-5.9.3.jar:/home/runner/.m2/repository/org/junit/platform/junit-platform-engine/1.9.3/junit-platform-engine-1.9.3.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/home/runner"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/temurin-17-jdk-amd64"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="surefire.real.class.path" value="/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase/target/surefire/surefirebooter11371783675330390702.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.21.1+2"/>
+    <property name="user.name" value="runner"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="7.0.0-1020-azure"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="surefire.failIfNoSpecifiedTests" value="false"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-17.0.21.1+2"/>
+    <property name="localRepository" value="/home/runner/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="java.version" value="17.0.21.1"/>
+    <property name="user.dir" value="/home/runner/work/TRENING_APPS/TRENING_APPS/java-app/javase"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="cn1.javase.pixelMilliRatio" value="8"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="failIfNoTests" value="false"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="17.0.21.1+2"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="walkThroughApp" classname="pl.szkic.trening.ScreenshotTest" time="41.511">
+    <system-out><![CDATA[Retina Scale: 1.0
+Rendering frame took too long 1997 milliseconds
+ZRZUT 01_welcome.png
+ZRZUT 02_ankieta_1.png
+ZRZUT 03_ankieta_2.png
+ZRZUT 04_ankieta_3.png
+ZRZUT 05_ankieta_4.png
+ZRZUT 06_ankieta_5.png
+ZRZUT 07_ankieta_6.png
+ZRZUT 08_ankieta_7.png
+ZRZUT 09_ankieta_8.png
+ZRZUT 10_ankieta_9.png
+ZRZUT 11_podsumowanie.png
+ZRZUT 12_podsumowanie_dol.png
+Rendering frame took too long 269 milliseconds
+ZRZUT 13_dzis.png
+ZRZUT 14_dzis_dol.png
+ZRZUT 15_zakladka_plan.png
+ZRZUT 16_zakladka_treningi.png
+ZRZUT 17_zakladka_cwiczenia.png
+ZRZUT 18_zakladka_postepy.png
+ZRZUT 19_cwiczenie_pompki.png
+ZRZUT 20_cwiczenie_pompki_dol.png
+ZRZUT 21_lista_treningu.png
+ZRZUT 22_trening_przygotowanie.png
+ZRZUT 23_trening_cwiczenie.png
+ZRZUT 24_trening_przerwa.png
+ZRZUT 25_koniec.png
+ZRZUT 26_koniec_ocena.png
+ZRZUT 27_postepy_waga.png
+ZRZUT 28_postepy_1.png
+ZRZUT 29_postepy_2.png
+ZRZUT 30_postepy_3.png
+ZRZUT 31_postepy_4.png
+]]></system-out>
+  </testcase>
+</testsuite>
