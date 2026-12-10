@@ -103,6 +103,18 @@ class ScreenshotTest {
             tapAny("Pomiń ćwiczenie");
         }
         snap("koniec");
+        scrollDown();
+        tapAny("W sam raz");
+        snap("koniec_ocena");
+        edt(() -> {
+            app.addWeight("71,2");
+            app.main(4);
+        });
+        snap("postepy_waga");
+        for (int i = 1; i <= 4; i++) {
+            scrollTo(i / 4f);
+            snap("postepy_" + i);
+        }
     }
 
     // ------------------------------------------------------------------ pomocnicze
@@ -122,6 +134,17 @@ class ScreenshotTest {
             ImageIO.getImageIO().save(img[0], out, ImageIO.FORMAT_PNG, 1);
         }
         System.out.println("ZRZUT " + file);
+    }
+
+    /** Przewija do czesci wysokosci strony (0 = gora, 1 = dol). */
+    private void scrollTo(final float fraction) throws Exception {
+        edt(() -> {
+            Container c = scrollable(Display.getInstance().getCurrent().getContentPane());
+            if (c != null) {
+                int y = (int) ((c.getScrollDimension().getHeight() - c.getHeight()) * fraction);
+                c.scrollRectToVisible(0, Math.max(0, y), 10, c.getHeight(), c);
+            }
+        });
     }
 
     private void scrollDown() throws Exception {

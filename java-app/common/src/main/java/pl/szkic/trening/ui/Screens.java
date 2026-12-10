@@ -12,11 +12,13 @@ import com.codename1.ui.layouts.BoxLayout;
 import com.codename1.ui.layouts.GridLayout;
 import java.util.ArrayList;
 import java.util.List;
+import pl.szkic.trening.core.Challenge;
 import pl.szkic.trening.core.Forecast;
 import pl.szkic.trening.core.Planner;
 import pl.szkic.trening.core.Profile;
 import pl.szkic.trening.core.Programs;
 import pl.szkic.trening.core.Scores;
+import pl.szkic.trening.core.WeightLog;
 import com.codename1.io.Preferences;
 
 /** Powitanie, ankieta, podsumowanie i glowne zakladki. */
@@ -28,6 +30,7 @@ public class Screens {
     final List<String> history = new ArrayList<String>();
     /** Ostatnio wykonana dawka dla kazdego cwiczenia (do porownania "dzis / ostatnio"). */
     final java.util.Map<String, String> lastReps = new java.util.HashMap<String, String>();
+    final WeightLog weights = new WeightLog();
     int planDone = 0, totalMinutes = 0, totalSets = 0;
     private int water = 0;
 
@@ -237,6 +240,7 @@ public class Screens {
         page.add(Ui.text("Tkanka tłuszczowa i prognoza to szacunki z ankiety, nie pomiar ani obietnica. Przy problemach zdrowotnych skonsultuj plan z lekarzem."));
         f.add(BorderLayout.CENTER, page);
         f.add(BorderLayout.SOUTH, Ui.button("Przejdź do planu", "Primary", e -> {
+            weights.add(WeightLog.today(), profile.weightKg);
             save();
             main(TODAY);
         }));
@@ -329,9 +333,41 @@ public class Screens {
         page.add(GridLayout.encloseIn(2,
                 Ui.stat("SERIE", "" + totalSets, "łącznie", false),
                 Ui.stat("WYNIK SIŁY", "" + Scores.strength(profile, history.size()), "na 99 punktów", true)));
-        int planTotal = Planner.build(profile).size() * 4;
-        page.add(new Label("WYZWANIE 28 DNI · " + Math.min(planDone, planTotal) + " z " + planTotal, "StatLabel"));
-        page.add(Ui.progress(planDone, planTotal));
+
+        page.add(Ui.heading("Waga"));
+        page.add(new WeightChart(weights));
+        WeightLog.Entry last = weights.last();
+        if (last != null) {
+            String change = weights.change();
+            page.add(new Label("Ostatnio: " + Forecast.one(last.kg) + " kg" + (change.length() > 0 ? " · zmiana " + change : ""),
+                    "Body"));
+        }
+        page.add(Ui.button("+ Zapisz dzisiejszą wagę", "Secondary", e -> askWeight()));
+
+        page.add(Ui.heading("Wyzwanie 28 dni"));
+        int total = Challenge.total(profile);
+        page.add(new Label(Math.min(planDone, total) + " z " + total + " treningów"
+                + (Challenge.finished(profile, planDone) ? " · UKOŃCZONE!" : ""), "StatLabel"));
+        page.add(Ui.progress(Math.min(planDone, total), total));
+        int per = Challenge.perWeek(profile);
+        for (int week = 0; week < Challenge.WEEKS; week++) {
+            int done = Challenge.doneInWeek(profile, planDone, week);
+            boolean open = Challenge.unlocked(profile, planDone, week);
+            String state = !open ? "Zablokowany · najpierw skończ tydzień " + week
+                    : done >= per ? "✓ Zaliczony" : done + " z " + per + " treningów";
+            Container row = BoxLayout.encloseY(new Label("TYDZIEŃ " + (week + 1), open ? "StatLabel" : "StatNote"),
+                    new Label(state, open ? "Body" : "StatNote"));
+            if (open) {
+                row.add(Ui.progress(done, per));
+            }
+            row.setUIID("StatCard");
+            page.add(row);
+        }
+
+        page.add(Ui.heading("Zdjęcia sylwetki"));
+        page.add(Ui.text("Rób je co 2–4 tygodnie w tym samym miejscu i świetle. Zostają tylko w telefonie."));
+        page.add(GridLayout.encloseIn(2, bodyPhoto(BodyPhotos.FRONT, "Z przodu"), bodyPhoto(BodyPhotos.SIDE, "Z boku")));
+
         page.add(Ui.heading("Historia"));
         if (history.isEmpty()) {
             page.add(Ui.text("Jeszcze nic. Pierwszy trening czeka na Ciebie."));
@@ -340,6 +376,56 @@ public class Screens {
             page.add(Ui.text("✓ " + history.get(i)));
         }
         return page;
+    }
+
+    private Container bodyPhoto(final String file, String label) {
+        Container c = new Container(BoxLayout.y());
+        c.setUIID("StatCard");
+        c.add(new Label(label.toUpperCase(), "StatLabel"));
+        com.codename1.ui.Image img = BodyPhotos.load(file, 0.4f);
+        if (img != null) {
+            Label l = new Label();
+            l.setUIID("Picture");
+            l.setIcon(img);
+            c.add(l);
+        } else {
+            c.add(new Label("Brak zdjęcia", "StatNote"));
+        }
+        c.add(Ui.button(img != null ? "Nowe zdjęcie" : "Zrób zdjęcie", "Chip",
+                e -> BodyPhotos.capture(file, () -> main(PROGRESS))));
+        return c;
+    }
+
+    /** Okno z polem na wage; poprawny pomiar trafia na wykres i do profilu. */
+    void askWeight() {
+        WeightLog.Entry last = weights.last();
+        TextField field = new TextField(Forecast.one(last != null ? last.kg : profile.weightKg), "kg", 6, TextField.DECIMAL);
+        com.codename1.ui.Command save = new com.codename1.ui.Command("Zapisz");
+        com.codename1.ui.Command cancel = new com.codename1.ui.Command("Anuluj");
+        if (Dialog.show("Twoja waga (kg)", field, new com.codename1.ui.Command[]{cancel, save}) != save) {
+            return;
+        }
+        if (!addWeight(field.getText())) {
+            Dialog.show("Sprawdź wagę", "Podaj wagę od 35 do 250 kg, np. 72,5.", "OK", null);
+            return;
+        }
+        main(PROGRESS);
+    }
+
+    /** Zapisuje dzisiejszy pomiar; false, gdy tekst nie jest poprawna waga. */
+    public boolean addWeight(String text) {
+        try {
+            double kg = Double.parseDouble(text.trim().replace(',', '.'));
+            if (kg < 35 || kg > 250) {
+                return false;
+            }
+            weights.add(WeightLog.today(), kg);
+            profile.weightKg = kg;
+            save();
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     // ------------------------------------------------------------------ zapis na telefonie
@@ -361,6 +447,8 @@ public class Screens {
         Preferences.set("areas", join(profile.areas, "|"));
         Preferences.set("history", join(history, "\n"));
         Preferences.set("planDone", planDone);
+        Preferences.set("extraSets", profile.extraSets);
+        Preferences.set("weights", weights.serialize());
         Preferences.set("totalMinutes", totalMinutes);
         Preferences.set("totalSets", totalSets);
         StringBuilder reps = new StringBuilder();
@@ -398,6 +486,11 @@ public class Screens {
         history.clear();
         history.addAll(split(Preferences.get("history", ""), "\n"));
         planDone = Preferences.get("planDone", 0);
+        profile.extraSets = Preferences.get("extraSets", 0);
+        weights.parse(Preferences.get("weights", ""));
+        if (weights.isEmpty()) {
+            weights.add(WeightLog.today(), profile.weightKg);
+        }
         totalMinutes = Preferences.get("totalMinutes", 0);
         totalSets = Preferences.get("totalSets", 0);
         lastReps.clear();

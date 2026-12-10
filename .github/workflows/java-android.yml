@@ -2,7 +2,7 @@ name: Java app - Android APK
 
 on:
   push:
-    branches: [claude/szkic-java-codename-one]
+    branches: [claude/szkic-java-codename-one, claude/project-thread-6nk9vx]
     paths: ['java-app/**', '.github/workflows/java-android.yml']
   workflow_dispatch:
 

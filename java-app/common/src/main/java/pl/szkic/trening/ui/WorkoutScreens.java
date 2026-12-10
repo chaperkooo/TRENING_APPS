@@ -146,6 +146,32 @@ class WorkoutScreens {
         f.show();
     }
 
+    static final String[] RATINGS = {"Za łatwo", "W sam raz", "Za ciężko"};
+
+    /** Trzy przyciski oceny; po wyborze zapisuje ocene i zmienia liczbe serii w planie. */
+    private void showRating(final Container rating, final com.codename1.components.SpanLabel note, final int chosen) {
+        rating.removeAll();
+        for (int i = 0; i < RATINGS.length; i++) {
+            final int v = i;
+            rating.add(Ui.button(RATINGS[i], i == chosen ? "ChipOn" : "Chip", e -> {
+                if (chosen >= 0) {
+                    return;
+                }
+                int extra = app.profile.rate(v);
+                int lastIndex = app.history.size() - 1;
+                app.history.set(lastIndex, app.history.get(lastIndex) + " · " + RATINGS[v].toLowerCase());
+                app.save();
+                note.setText(extra > 0 ? "Następne treningi: jedna seria więcej."
+                        : extra < 0 ? "Następne treningi: jedna seria mniej."
+                        : "Plan zostaje bez zmian.");
+                showRating(rating, note, v);
+            }));
+        }
+        if (rating.getComponentForm() != null) {
+            rating.getComponentForm().revalidate();
+        }
+    }
+
     /** "1 seria", "2 serie", "5 serii". */
     static String sets(int n) {
         int last = n % 10, lastTwo = n % 100;
@@ -192,6 +218,12 @@ class WorkoutScreens {
                 Ui.stat("WYNIK SIŁY", "" + pl.szkic.trening.core.Scores.strength(app.profile, app.history.size()),
                         "na 99 punktów", true),
                 Ui.stat("WSZYSTKIE", "" + app.history.size(), "treningi", false)));
+        page.add(Ui.heading("Jak było?"));
+        final Container rating = new Container(new com.codename1.ui.layouts.GridLayout(1, 3));
+        final com.codename1.components.SpanLabel ratingNote = Ui.text("Ocena dopasuje liczbę serii w kolejnych treningach.");
+        showRating(rating, ratingNote, -1);
+        page.add(rating);
+        page.add(ratingNote);
         page.add(Ui.text("Każdy trening odmładza Twój „wiek mięśni”. Odpocznij i napij się wody."));
         f.add(BorderLayout.CENTER, page);
         f.add(BorderLayout.SOUTH, Ui.button("Gotowe", "Primary", e -> app.main(Screens.TODAY)));

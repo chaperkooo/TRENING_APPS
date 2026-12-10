@@ -109,9 +109,10 @@ public final class Planner {
                 } else if (ex.stretch()) {
                     items.add(new Item(ex, 2, "30 s", 15, 30));
                 } else {
-                    int count = sets[p.goal] + (focused(p, ex) ? 1 : 0);
-                    items.add(new Item(ex, count, ex.timed ? timed[p.goal] + " s" : reps[p.goal], rest[p.goal],
-                            ex.timed ? timed[p.goal] : 0));
+                    int count = Math.max(2, sets[p.goal] + (focused(p, ex) ? 1 : 0) + p.extraSets);
+                    int seconds = timed[p.goal] + 5 * p.extraSets;
+                    items.add(new Item(ex, count, ex.timed ? seconds + " s" : reps[p.goal], rest[p.goal],
+                            ex.timed ? seconds : 0));
                 }
             }
             out.add(new Day(days[i], "Dzień " + "ABC".charAt(i % 3), template[0], items));

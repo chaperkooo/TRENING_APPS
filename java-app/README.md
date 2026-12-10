@@ -26,9 +26,12 @@ Układ ćwiczeń nie był sprawdzany przez trenera.
 Odtworzenie obrazków (Python 3, Pillow, gcc, czcionka DejaVu; kilka minut): w folderze `tools`
 `python3 build_assets.py`.
 
-## Czego jeszcze nie ma
-Zapisywanie danych po zamknięciu aplikacji, zdjęcia sylwetki, wykres wagi,
-wyzwanie 28 dni z blokadą tygodni, ocena trudności po treningu.
+## Postępy
+- Dane zapisują się w telefonie (ankieta, historia, waga, oceny).
+- Wykres wagi z pomiarami (jeden na dzień) i zmianą od pierwszego pomiaru.
+- Wyzwanie 28 dni: 4 tygodnie, kolejny odblokowuje się po zrobieniu wszystkich treningów z poprzedniego.
+- Ocena trudności po treningu („Za łatwo / W sam raz / Za ciężko”) zmienia liczbę serii w planie o jedną w górę lub w dół.
+- Zdjęcia sylwetki z przodu i z boku z aparatu, zapisane tylko w telefonie.
 
 ## Co sprawdzono
 Kod przeklikano w teście bez ekranu. GitHub buduje plik APK na Androida

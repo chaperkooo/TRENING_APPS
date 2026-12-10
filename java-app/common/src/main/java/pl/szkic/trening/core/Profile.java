@@ -32,6 +32,18 @@ public final class Profile {
     public int activity = 1, experience = 0, daysPerWeek = 3, minutes = 45, place = HOME;
     public final List<String> equipment = new ArrayList<String>(Arrays.asList("Hantle", "Gumy oporowe", "Mata"));
     public final List<Integer> areas = new ArrayList<Integer>();
+    /** Korekta po ocenach trudnosci: -1 lzej, 0 bez zmian, +1 mocniej (seria wiecej / mniej). */
+    public int extraSets = 0;
+
+    /** Ocena po treningu: 0 za latwo, 1 w sam raz, 2 za ciezko. Zwraca nowa korekte. */
+    public int rate(int rating) {
+        if (rating == 0) {
+            extraSets = Math.min(1, extraSets + 1);
+        } else if (rating == 2) {
+            extraSets = Math.max(-1, extraSets - 1);
+        }
+        return extraSets;
+    }
 
     public List<String> effectiveEquipment() {
         if (place == GYM) {
