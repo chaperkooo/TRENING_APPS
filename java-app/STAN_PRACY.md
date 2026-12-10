@@ -1,4 +1,15 @@
-# Stan pracy — 9 grudnia 2026, 22:00
+# Stan pracy — 10 grudnia 2026
+
+## Aktualizacja 10 grudnia (gałąź `claude/project-thread-6nk9vx`)
+- Dodane: wykres wagi, wyzwanie 28 dni z blokadą tygodni, ocena trudności po treningu
+  (zmienia liczbę serii o ±1), zdjęcia sylwetki z aparatu. Test zrzutów przechodzi (pliki 26–31 na gałęzi `screens`).
+- Midjourney: NIE używać Ace Data Cloud. Generować na midjourney.com w przeglądarce właściciela.
+  W historii zleceń na midjourney.com jest ok. 240 wczorajszych obrazów z ćwiczeniami: najpierw je przejrzeć,
+  zanim zleci się nowe. Do pobrania plików potrzebny jest dostęp sieciowy do `cdn.midjourney.com`.
+- Pompki na kolanach i wykopy w klęku: decyzja właściciela wciąż otwarta.
+
+## Stan z 9 grudnia
+
 
 Praca zatrzymana na prośbę właściciela. Tu jest wszystko, czego trzeba, żeby ją wznowić.
 
