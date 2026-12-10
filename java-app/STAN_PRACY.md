@@ -6,7 +6,7 @@
 - Midjourney: NIE używać Ace Data Cloud. Generować na midjourney.com w przeglądarce właściciela.
   W historii zleceń na midjourney.com jest ok. 240 wczorajszych obrazów z ćwiczeniami: najpierw je przejrzeć,
   zanim zleci się nowe. Do pobrania plików potrzebny jest dostęp sieciowy do `cdn.midjourney.com`.
-- Pompki na kolanach i wykopy w klęku: decyzja właściciela wciąż otwarta.
+- Pompki na kolanach i wykopy w klęku: decyzja właściciela (10 grudnia) — zostają z animacją 3D, nie generować ich w Midjourney.
 
 ## Stan z 9 grudnia
 
