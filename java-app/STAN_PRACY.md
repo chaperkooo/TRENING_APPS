@@ -12,7 +12,11 @@
 - Wcześniejsze pliki w `tools/photos/` miały pomylone nazwy (np. `squat_bw_start` pokazywał wejście
   na ławkę, `crunch_end` odwodzenie ramion z gumą). Każdy obraz porównano z zleceniami z historii
   Midjourney (ten sam obraz = to samo zlecenie) i ułożono zestaw od nowa według treści promptów.
-- Teraz 55 ćwiczeń ma obrazy Midjourney; tylko knee_pushup i donkey_kick mają animację 3D.
+- Teraz 51 ćwiczeń ma obrazy Midjourney. Animację 3D mają: knee_pushup i donkey_kick (decyzja
+  właściciela) oraz pullup, dead_bug, hip_thrust i jump_squat — Midjourney po 2 rundach nie narysował
+  poprawnie wiszenia na drążku, dead buga, górnej pozycji hip thrustu ani skoku w powietrzu.
+- Obrazy dogenerowane 10 grudnia: deska bokiem (oba), pompka dół, wiosłowanie hantlami (koniec),
+  TRX (koniec), bird dog (koniec). Pojedynczy obraz (pozycja statyczna): plank, wall_sit, hollow.
 - Wybór (ćwiczenie, pozycja → zlecenie Midjourney i numer wariantu) jest w `tools/photo_choice.txt`.
   Plik z cdn: `https://cdn.midjourney.com/<zlecenie>/0_<wariant>.png` (curl potrzebuje nagłówka
   User-Agent przeglądarki, inaczej 403). Obrazy skalowane do 600×450.

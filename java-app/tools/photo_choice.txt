@@ -26,7 +26,6 @@ swing start fdd78e57-8f14-4bdb-8328-5f2a98560e02_1
 swing end 19f6278d-a6d2-4304-9500-f95251836fcb_0
 bridge start 3fcc0b8e-ad54-480b-b3be-25962d3e7dd1_3
 bridge end e540839f-96d9-47c7-8838-eaae9c00f24a_3
-hip_thrust start ba1e8698-3a1f-4415-a399-7da996b8071c_1
 pushup start ceb265e3-4192-41c6-98c3-0e792303b4a3_0
 incline_pushup start 5f9e6726-e9b9-4050-ac38-2eec1e18f7f2_0
 incline_pushup end 17690cdb-ff81-4243-a381-8fa729604206_2
@@ -81,7 +80,6 @@ jumping_jack start 7a92254c-8a6b-4198-8d97-ffb3b0bc8b6d_1
 jumping_jack end 1900f60a-c580-4c93-bec8-78222ab1c401_1
 burpee start 592ccf23-9051-4baf-9e62-2815f9de5dce_2
 burpee end c4b5a4ce-bfac-4c74-883f-05935467e5d4_3
-jump_squat start 2c60b3e6-b061-448b-a92e-3d340f1cce5b_1
 cat_cow start 0f8319fa-d4b1-446d-acd8-7f9888cf102c_2
 cat_cow end bfb90756-bc15-4574-9a6a-2c6b4045d9f7_0
 child_pose start ef7fae1e-e3c1-4918-b942-bcf62cabdb58_0
@@ -98,3 +96,5 @@ side_plank start 7244acdb-03a5-482f-928d-219c9ca7ed0a_3
 side_plank end 831438a4-0128-4742-b9c5-6c36cc0845e5_2
 pushup end 1cc3998c-203c-4566-91b7-b061946f1370_1
 row_db end 13760e4c-fe4f-4551-a77d-72e3fa11d75c_2
+trxrow end 70a938ac-6c16-4b90-b79f-081d1c526093_1
+birddog end 9e24765a-503f-4ae5-b51e-abc53fff4e3b_1
