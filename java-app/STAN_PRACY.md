@@ -8,6 +8,16 @@
   zanim zleci się nowe. Do pobrania plików potrzebny jest dostęp sieciowy do `cdn.midjourney.com`.
 - Pompki na kolanach i wykopy w klęku: decyzja właściciela (10 grudnia) — zostają z animacją 3D, nie generować ich w Midjourney.
 
+## Obrazy ćwiczeń — naprawa 10 grudnia (gałąź `claude/project-thread-7u33ij`)
+- Wcześniejsze pliki w `tools/photos/` miały pomylone nazwy (np. `squat_bw_start` pokazywał wejście
+  na ławkę, `crunch_end` odwodzenie ramion z gumą). Każdy obraz porównano z zleceniami z historii
+  Midjourney (ten sam obraz = to samo zlecenie) i ułożono zestaw od nowa według treści promptów.
+- Teraz 55 ćwiczeń ma obrazy Midjourney; tylko knee_pushup i donkey_kick mają animację 3D.
+- Wybór (ćwiczenie, pozycja → zlecenie Midjourney i numer wariantu) jest w `tools/photo_choice.txt`.
+  Plik z cdn: `https://cdn.midjourney.com/<zlecenie>/0_<wariant>.png` (curl potrzebuje nagłówka
+  User-Agent przeglądarki, inaczej 403). Obrazy skalowane do 600×450.
+- `tools/photos_pending/` usunięty: też miał pomylone nazwy.
+
 ## Stan z 9 grudnia
 
 
